@@ -11,11 +11,13 @@ const types = {
 };
 const assets = new Set([
     "/index.html",
+    "/playground.html",
     "/assets/site.css",
     "/assets/book.css",
     "/assets/editor.js",
     "/python/progress.py",
     "/python/runner.py",
+    "/python/playground.py",
     ...Array.from({ length: 18 }, (_, i) => "/python/examples/" + String(i + 1).padStart(2, "0") + ".py"),
 ]);
 
