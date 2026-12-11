@@ -69,6 +69,8 @@ function setupEditor(editor) {
     const reset = editor.querySelector(".reset-button");
     const run = editor.querySelector(".run-button");
     const result = editor.querySelector(".result");
+    const standardInput = editor.querySelector(".standard-input");
+    const draftKey = editor.dataset.draftKey;
     let original;
 
     function show(message, kind = "") {
@@ -79,8 +81,14 @@ function setupEditor(editor) {
     async function prepare() {
         try {
             original = (await loadText(editor.dataset.source)).trimEnd();
-            input.value = original;
+            try {
+                input.value = draftKey ? localStorage.getItem(draftKey) ?? original : original;
+                if (draftKey && standardInput) standardInput.value = localStorage.getItem(draftKey + ".input") ?? "";
+            } catch {
+                input.value = original;
+            }
             input.disabled = run.disabled = false;
+            reset.disabled = input.value === original;
             paint(input, code, gutter);
         } catch {
             show("Файл примера не открылся. Запустите сайт через локальный веб-сервер и обновите страницу.", "error");
@@ -100,7 +108,7 @@ function setupEditor(editor) {
             show(runtime ? "Выполняем Python…" : "Загружаем Python. При первом запуске это может занять несколько секунд…");
             worker = await pythonWorker();
             show("Выполняем Python…");
-            const raw = await withTimeout(worker.sync.run_example(source), 5, "Выполнение остановлено через 5 секунд. Проверьте, может ли программа завершиться.");
+            const raw = await withTimeout(worker.sync.run_example(source, standardInput?.value ?? ""), 5, "Выполнение остановлено через 5 секунд. Проверьте, может ли программа завершиться.");
             const { output, error } = JSON.parse(raw);
             show([output, error].filter(Boolean).join("\n\n") || "Код выполнился. Для вывода используйте print().", error ? "error" : "success");
         } catch (error) {
@@ -121,6 +129,14 @@ function setupEditor(editor) {
     input.addEventListener("input", () => {
         paint(input, code, gutter);
         reset.disabled = input.value === original;
+        if (draftKey) {
+            try { localStorage.setItem(draftKey, input.value); } catch {}
+        }
+    });
+    standardInput?.addEventListener("input", () => {
+        if (draftKey) {
+            try { localStorage.setItem(draftKey + ".input", standardInput.value); } catch {}
+        }
     });
     input.addEventListener("scroll", () => syncScroll(input, code, gutter));
     input.addEventListener("keydown", event => {
@@ -131,6 +147,9 @@ function setupEditor(editor) {
     });
     reset.addEventListener("click", () => {
         input.value = original;
+        if (draftKey) {
+            try { localStorage.setItem(draftKey, original); } catch {}
+        }
         paint(input, code, gutter);
         input.focus();
         reset.disabled = true;

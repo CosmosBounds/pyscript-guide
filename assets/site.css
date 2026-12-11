@@ -64,6 +64,16 @@ button:disabled { opacity: .63; }
 }
 .header-doc { gap: .55rem; font-size: .88rem; font-weight: 620; }
 .header-doc:hover { text-decoration: underline; }
+.header-links { display: flex; align-items: center; gap: 1.25rem; }
+.playground-main { max-width: 1030px; margin: 0 auto; padding: 45px 24px; }
+.playground-main h1 { margin: 0 0 .6rem; font: 700 clamp(2.2rem, 4vw, 3.2rem)/1.1 var(--serif); }
+.playground-intro { max-width: 75ch; color: var(--muted); }
+.playground-editor { margin-top: 24px; }
+.playground-input { padding: .8rem; background: var(--surface); border-top: 1px solid var(--line); }
+.playground-input label { font-weight: 700; font-size: .88rem; }
+.playground-input p, .playground-note { margin: .25rem 0 .6rem; color: var(--muted); font-size: .85rem; }
+.playground-input textarea { width: 100%; padding: .65rem; resize: vertical; border: 1px solid #c7d0c0; font: .9rem/1.5 var(--mono); background: #fff; color: var(--ink); }
+.playground-note { margin-top: .75rem; }
 
 .course-layout {
   display: grid;
@@ -405,6 +415,8 @@ p code, dd code { padding: .08em .25em; background: #e9eee4; color: var(--green-
   .hero { margin-bottom: 24px; }
 }
 @media (max-width: 510px) {
+  .header-links { gap: .55rem; }
+  .header-doc { font-size: .75rem; }
   .hero { grid-template-columns: minmax(0, 1fr); padding: 21px 17px 23px; }
   .hero-art {
     min-height: 0;
