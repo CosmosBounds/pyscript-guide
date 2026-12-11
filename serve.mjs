@@ -8,12 +8,14 @@ const types = {
     css: "text/css",
     js: "text/javascript",
     py: "text/plain",
+    png: "image/png",
 };
 const assets = new Set([
     "/index.html",
     "/playground.html",
     "/assets/site.css",
     "/assets/book.css",
+    "/assets/favicon.png",
     "/assets/editor.js",
     "/python/progress.py",
     "/python/runner.py",
