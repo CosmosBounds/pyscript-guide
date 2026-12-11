@@ -1,0 +1,1050 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Русскоязычная методичка по PyScript с редактируемыми примерами Python в браузере.">
+  <title>PyScript с нуля · Методичка</title>
+  <link rel="stylesheet" href="https://pyscript.net/releases/2026.7.3/core.css">
+  <link rel="stylesheet" href="./assets/site.css">
+  <link rel="stylesheet" href="./assets/book.css">
+  <script type="module" src="https://pyscript.net/releases/2026.7.3/core.js"></script>
+  <script type="module" src="./assets/editor.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#chapter-01">К первой главе</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./" aria-label="PyScript с нуля — на главную">
+        <span class="brand-icon" aria-hidden="true">¶</span>
+        <span>PyScript с нуля</span>
+      </a>
+      <a class="header-doc" href="https://docs.pyscript.net/2026.7.3/">Документация <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <div class="course-layout">
+    <aside class="rail" aria-label="Оглавление">
+      <details class="course-menu">
+        <summary><span class="menu-icon" aria-hidden="true">☰</span> Оглавление</summary>
+        <div class="rail-body">
+          <div class="rail-title">Оглавление</div>
+          <div class="progress-box">
+            <div><span>Прочитано</span><strong id="read-count">0 из 18</strong></div>
+            <progress id="progress" value="0" max="18" aria-label="Прочитанные главы"></progress>
+            <p id="storage-status" hidden>Хранилище браузера недоступно. Отметки сохраняются до закрытия страницы.</p>
+          </div>
+          <nav class="toc" aria-label="Главы методички">
+        <section class="toc-group" aria-labelledby="group-0">
+          <h2 id="group-0">Первые шаги</h2>
+          <ol start="1">
+            <li><a href="#chapter-01" data-lesson="01"><span class="toc-num" aria-hidden="true">01</span><span>Что такое PyScript</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+            <li><a href="#chapter-02" data-lesson="02"><span class="toc-num" aria-hidden="true">02</span><span>Файлы сайта</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+            <li><a href="#chapter-03" data-lesson="03"><span class="toc-num" aria-hidden="true">03</span><span>Подключение PyScript</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+            <li><a href="#chapter-04" data-lesson="04"><span class="toc-num" aria-hidden="true">04</span><span>Переменные и типы</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+          </ol>
+        </section>
+        <section class="toc-group" aria-labelledby="group-1">
+          <h2 id="group-1">Логика и страница</h2>
+          <ol start="5">
+            <li><a href="#chapter-05" data-lesson="05"><span class="toc-num" aria-hidden="true">05</span><span>Условия и выбор</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+            <li><a href="#chapter-06" data-lesson="06"><span class="toc-num" aria-hidden="true">06</span><span>Списки и словари</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+            <li><a href="#chapter-07" data-lesson="07"><span class="toc-num" aria-hidden="true">07</span><span>Функции</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+            <li><a href="#chapter-08" data-lesson="08"><span class="toc-num" aria-hidden="true">08</span><span>Кнопки и события</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+            <li><a href="#chapter-09" data-lesson="09"><span class="toc-num" aria-hidden="true">09</span><span>DOM и элементы страницы</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+          </ol>
+        </section>
+        <section class="toc-group" aria-labelledby="group-2">
+          <h2 id="group-2">Данные и повествование</h2>
+          <ol start="10">
+            <li><a href="#chapter-10" data-lesson="10"><span class="toc-num" aria-hidden="true">10</span><span>Состояние персонажа</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+            <li><a href="#chapter-11" data-lesson="11"><span class="toc-num" aria-hidden="true">11</span><span>Сцены и переходы</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+            <li><a href="#chapter-12" data-lesson="12"><span class="toc-num" aria-hidden="true">12</span><span>Лента событий</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+            <li><a href="#chapter-13" data-lesson="13"><span class="toc-num" aria-hidden="true">13</span><span>Случайная роль или эпоха</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+            <li><a href="#chapter-14" data-lesson="14"><span class="toc-num" aria-hidden="true">14</span><span>Варианты концовки</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+          </ol>
+        </section>
+        <section class="toc-group" aria-labelledby="group-3">
+          <h2 id="group-3">От файлов до публикации</h2>
+          <ol start="15">
+            <li><a href="#chapter-15" data-lesson="15"><span class="toc-num" aria-hidden="true">15</span><span>Изображения и пиксельная графика</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+            <li><a href="#chapter-16" data-lesson="16"><span class="toc-num" aria-hidden="true">16</span><span>Сохранение прогресса</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+            <li><a href="#chapter-17" data-lesson="17"><span class="toc-num" aria-hidden="true">17</span><span>Проверка и ошибки</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+            <li><a href="#chapter-18" data-lesson="18"><span class="toc-num" aria-hidden="true">18</span><span>Публикация проекта</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+          </ol>
+        </section>
+          </nav>
+        </div>
+      </details>
+    </aside>
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="pixel"></span> Самоучитель по PyScript</p>
+          <h1 id="hero-title">Python в браузере<br>с первой строки</h1>
+          <p>18 глав о том, как устроен PyScript-сайт. С примерами из мира будущей исторической игры.</p>
+          <a class="start-button" href="#chapter-01">Начать читать <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true"><div class="pixel-book"></div></div>
+      </section>
+
+    <article id="chapter-01" class="lesson first-lesson" tabindex="-1" aria-labelledby="title-01">
+      <header class="lesson-header">
+        <p class="eyebrow chapter-number"><span class="pixel"></span> Глава 01 <span class="counter">/ 18</span></p>
+        <h2 id="title-01">Что такое Python, HTML и PyScript</h2>
+        <p class="lesson-lead">Поймём, как страница показывает текст, а Python в браузере вычисляет и выводит результат.</p>
+      </header>
+      <section class="theory">
+        <h3>Три части одной страницы</h3>
+        <dl class="term-grid" style="--terms:3">
+          <div class="term"><dt>HTML</dt><dd>Разметка страницы. С её помощью браузер узнаёт, где заголовок, где текст, а где кнопка.</dd></div>
+          <div class="term"><dt>Python</dt><dd>Язык, на котором мы записываем команды. Например, <code>print()</code> передаёт текст в область вывода.</dd></div>
+          <div class="term"><dt>PyScript</dt><dd>Инструмент, который загружает среду Python в браузер и позволяет запускать код прямо на странице.</dd></div>
+        </dl>
+        <p>Представьте экран с записью из архива. HTML создаёт место для надписи, Python решает, какую надпись вывести, а PyScript позволяет этому коду выполниться внутри браузера.</p>
+      </section>
+      <section class="practice">
+        <h3>Надпись для архива</h3>
+        <p>На табличке вымышленного городского архива должны появиться две строки. В первой команде текст в кавычках — это <strong>строка</strong>, то есть обычный текст, с которым работает программа. Скобки передают эту строку команде <code>print</code>.</p>
+        <div class="editor" data-source="./python/examples/01.py">
+          <div class="editor-toolbar">
+            <label for="code-01"><span aria-hidden="true">&lt;/&gt;</span> Код Python</label>
+            <div class="editor-actions">
+              <button type="button" class="reset-button" disabled><span aria-hidden="true">↺</span> <span>Исходный код</span></button>
+              <button type="button" class="run-button" disabled><span class="play" aria-hidden="true"></span> Запустить</button>
+            </div>
+          </div>
+          <div class="editor-body">
+            <pre class="line-numbers" aria-hidden="true">1</pre>
+            <div class="editor-field">
+              <pre class="highlighted-code" aria-hidden="true"></pre>
+              <textarea id="code-01" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" disabled></textarea>
+            </div>
+          </div>
+          <div class="output">
+            <p class="output-label"><span aria-hidden="true">›_</span> Результат</p>
+            <pre class="result" aria-live="polite">Здесь появится вывод программы.</pre>
+          </div>
+        </div>
+      </section>
+      <section class="explanation">
+        <h3>Что произошло</h3>
+        <p>Python выполнил команды сверху вниз. Каждый вызов <code>print()</code> добавил строку в результат. Редактор находится на HTML-странице, а вычисления происходят в браузере благодаря PyScript.</p>
+        <a class="doc-link" href="https://docs.pyscript.net/2026.7.3/">Документация PyScript <span aria-hidden="true">↗</span></a>
+      </section>
+      <footer class="lesson-footer">
+        <button class="read-button" type="button" data-lesson="01" aria-pressed="false" disabled><span aria-hidden="true">✓</span> <span class="read-label">Отметить прочитанной</span></button>
+        <nav class="step-nav" aria-label="Переход между главами">
+          
+          <a href="#chapter-02" rel="next">Следующая глава <span aria-hidden="true">→</span></a>
+        </nav>
+      </footer>
+    </article>
+
+    <article id="chapter-02" class="lesson" tabindex="-1" aria-labelledby="title-02">
+      <header class="lesson-header">
+        <p class="eyebrow chapter-number"><span class="pixel"></span> Глава 02 <span class="counter">/ 18</span></p>
+        <h2 id="title-02">Из каких файлов состоит сайт</h2>
+        <p class="lesson-lead">Разберёмся, куда записать текст страницы, где держать оформление и в каком файле будет Python.</p>
+      </header>
+      <section class="theory">
+        <h3>Роли файлов</h3>
+        <dl class="term-grid" style="--terms:3">
+          <div class="term"><dt>index.html</dt><dd>Описывает, что есть на странице. Подключает оформление и Python.</dd></div>
+          <div class="term"><dt>styles.css</dt><dd>Таблица стилей. Управляет цветом, отступами и расположением элементов.</dd></div>
+          <div class="term"><dt>main.py</dt><dd>Сценарий Python. Здесь хранятся команды, которые выполняет PyScript.</dd></div>
+        </dl>
+        <p>У маленького сайта обычно есть точка входа — файл <code>index.html</code>. Когда вы открываете адрес папки на веб-сервере, он по умолчанию отдаёт этот файл. Другие файлы подключаются из HTML.</p>
+<div class="file-tree" aria-label="Пример структуры папки"><code>archive/<br>├─ index.html<br>├─ styles.css<br>└─ main.py</code></div>
+      </section>
+      <section class="practice">
+        <h3>Что записать в main.py</h3>
+        <p>Например, <code>index.html</code> может показать заголовок «Архив», <code>styles.css</code> — задать его цвет, а <code>main.py</code> — вывести количество карточек в каталоге. Код в редакторе можно представить содержимым файла <code>main.py</code>.</p>
+        <div class="editor" data-source="./python/examples/02.py">
+          <div class="editor-toolbar">
+            <label for="code-02"><span aria-hidden="true">&lt;/&gt;</span> Код Python</label>
+            <div class="editor-actions">
+              <button type="button" class="reset-button" disabled><span aria-hidden="true">↺</span> <span>Исходный код</span></button>
+              <button type="button" class="run-button" disabled><span class="play" aria-hidden="true"></span> Запустить</button>
+            </div>
+          </div>
+          <div class="editor-body">
+            <pre class="line-numbers" aria-hidden="true">1</pre>
+            <div class="editor-field">
+              <pre class="highlighted-code" aria-hidden="true"></pre>
+              <textarea id="code-02" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" disabled></textarea>
+            </div>
+          </div>
+          <div class="output">
+            <p class="output-label"><span aria-hidden="true">›_</span> Результат</p>
+            <pre class="result" aria-live="polite">Здесь появится вывод программы.</pre>
+          </div>
+        </div>
+      </section>
+      <section class="explanation">
+        <h3>Что произошло</h3>
+        <p>Команды из воображаемого <code>main.py</code> напечатали подпись и число. Имя файла само по себе его не запускает. Связь между HTML и файлом Python настроим в следующей главе.</p>
+        <a class="doc-link" href="https://docs.pyscript.net/2026.7.3/beginning-pyscript/">Документация PyScript <span aria-hidden="true">↗</span></a>
+      </section>
+      <footer class="lesson-footer">
+        <button class="read-button" type="button" data-lesson="02" aria-pressed="false" disabled><span aria-hidden="true">✓</span> <span class="read-label">Отметить прочитанной</span></button>
+        <nav class="step-nav" aria-label="Переход между главами">
+          <a href="#chapter-01" rel="prev"><span aria-hidden="true">←</span> Назад</a>
+          <a href="#chapter-03" rel="next">Следующая глава <span aria-hidden="true">→</span></a>
+        </nav>
+      </footer>
+    </article>
+
+    <article id="chapter-03" class="lesson" tabindex="-1" aria-labelledby="title-03">
+      <header class="lesson-header">
+        <p class="eyebrow chapter-number"><span class="pixel"></span> Глава 03 <span class="counter">/ 18</span></p>
+        <h2 id="title-03">Как подключить PyScript к странице</h2>
+        <p class="lesson-lead">Подготовим минимальную HTML-страницу, которая загружает выбранный выпуск PyScript и запускает ваш файл Python.</p>
+      </header>
+      <section class="theory">
+        <h3>Подключение в HTML</h3>
+        <dl class="term-grid" style="--terms:3">
+          <div class="term"><dt>Модуль</dt><dd>Файл <code>core.js</code> подключается как <code>type="module"</code>. Браузер загружает его и запускает PyScript.</dd></div>
+          <div class="term"><dt>Атрибут src</dt><dd>Адрес подключаемого файла. <code>./main.py</code> означает «файл рядом с HTML».</dd></div>
+          <div class="term"><dt>Локальный сервер</dt><dd>Программа, которая отдаёт файлы вашему браузеру по адресу вроде <code>http://127.0.0.1:8000</code>.</dd></div>
+        </dl>
+        <p>Запись в <code>&lt;head&gt;</code> загружает таблицу стилей и модуль PyScript версии <code>2026.7.3</code>. Запись в <code>&lt;body&gt;</code> сообщает PyScript, что нужно запустить файл <code>main.py</code>.</p>
+<pre class="code-sample"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;ru&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;Городской архив&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot;
+        href=&quot;https://pyscript.net/releases/2026.7.3/core.css&quot;&gt;
+  &lt;script type=&quot;module&quot;
+          src=&quot;https://pyscript.net/releases/2026.7.3/core.js&quot;&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Городской архив&lt;/h1&gt;
+  &lt;script type=&quot;py&quot; src=&quot;./main.py&quot; terminal&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      </section>
+      <section class="practice">
+        <h3>Что запустит main.py</h3>
+        <p>Сохраните HTML из примера как <code>index.html</code>, а код из редактора — в <code>main.py</code> рядом с ним. После запуска через локальный веб-сервер вывод появится в терминале на странице.</p>
+        <div class="editor" data-source="./python/examples/03.py">
+          <div class="editor-toolbar">
+            <label for="code-03"><span aria-hidden="true">&lt;/&gt;</span> Код Python</label>
+            <div class="editor-actions">
+              <button type="button" class="reset-button" disabled><span aria-hidden="true">↺</span> <span>Исходный код</span></button>
+              <button type="button" class="run-button" disabled><span class="play" aria-hidden="true"></span> Запустить</button>
+            </div>
+          </div>
+          <div class="editor-body">
+            <pre class="line-numbers" aria-hidden="true">1</pre>
+            <div class="editor-field">
+              <pre class="highlighted-code" aria-hidden="true"></pre>
+              <textarea id="code-03" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" disabled></textarea>
+            </div>
+          </div>
+          <div class="output">
+            <p class="output-label"><span aria-hidden="true">›_</span> Результат</p>
+            <pre class="result" aria-live="polite">Здесь появится вывод программы.</pre>
+          </div>
+        </div>
+      </section>
+      <section class="explanation">
+        <h3>Что произошло</h3>
+        <p>Редактор выполнил тот же Python, который запустится из <code>main.py</code> на странице из примера. Атрибут <code>terminal</code> добавляет терминал на ту страницу, а здесь вывод показан в отдельной области методички.</p>
+        <a class="doc-link" href="https://docs.pyscript.net/2026.7.3/beginning-pyscript/">Документация PyScript <span aria-hidden="true">↗</span></a>
+      </section>
+      <footer class="lesson-footer">
+        <button class="read-button" type="button" data-lesson="03" aria-pressed="false" disabled><span aria-hidden="true">✓</span> <span class="read-label">Отметить прочитанной</span></button>
+        <nav class="step-nav" aria-label="Переход между главами">
+          <a href="#chapter-02" rel="prev"><span aria-hidden="true">←</span> Назад</a>
+          <a href="#chapter-04" rel="next">Следующая глава <span aria-hidden="true">→</span></a>
+        </nav>
+      </footer>
+    </article>
+
+    <article id="chapter-04" class="lesson" tabindex="-1" aria-labelledby="title-04">
+      <header class="lesson-header">
+        <p class="eyebrow chapter-number"><span class="pixel"></span> Глава 04 <span class="counter">/ 18</span></p>
+        <h2 id="title-04">Переменные и основные типы данных</h2>
+        <p class="lesson-lead">Научимся давать данным имена, чтобы хранить и изменять числа, текст и ответы «да» или «нет».</p>
+      </header>
+      <section class="theory">
+        <h3>Имя и значение</h3>
+        <dl class="term-grid" style="--terms:3">
+          <div class="term"><dt>str</dt><dd>Текст в кавычках, например <code>"Руан"</code>.</dd></div>
+          <div class="term"><dt>int и float</dt><dd>Целое число вроде <code>3</code> и число с дробной частью вроде <code>1.5</code>. В коде используется точка.</dd></div>
+          <div class="term"><dt>bool</dt><dd>Логическое значение <code>True</code> (да) или <code>False</code> (нет). Пишется с заглавной буквы.</dd></div>
+        </dl>
+        <p><strong>Переменная</strong> — имя, по которому Python находит значение. Знак <code>=</code> выполняет <strong>присваивание</strong>: сначала Python читает или вычисляет правую часть, затем связывает результат с именем слева.</p>
+      </section>
+      <section class="practice">
+        <h3>Карточка из описи</h3>
+        <p>Представим одну архивную карточку. Переменная <code>supplies</code> хранит количество мешков. Строка <code>supplies = supplies + 2</code> берёт старое значение, прибавляет два и записывает новое.</p>
+        <div class="editor" data-source="./python/examples/04.py">
+          <div class="editor-toolbar">
+            <label for="code-04"><span aria-hidden="true">&lt;/&gt;</span> Код Python</label>
+            <div class="editor-actions">
+              <button type="button" class="reset-button" disabled><span aria-hidden="true">↺</span> <span>Исходный код</span></button>
+              <button type="button" class="run-button" disabled><span class="play" aria-hidden="true"></span> Запустить</button>
+            </div>
+          </div>
+          <div class="editor-body">
+            <pre class="line-numbers" aria-hidden="true">1</pre>
+            <div class="editor-field">
+              <pre class="highlighted-code" aria-hidden="true"></pre>
+              <textarea id="code-04" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" disabled></textarea>
+            </div>
+          </div>
+          <div class="output">
+            <p class="output-label"><span aria-hidden="true">›_</span> Результат</p>
+            <pre class="result" aria-live="polite">Здесь появится вывод программы.</pre>
+          </div>
+        </div>
+      </section>
+      <section class="explanation">
+        <h3>Что произошло</h3>
+        <p>Сначала появился текст с местом, затем новый запас <code>5</code>, число <code>1.5</code> и значение <code>True</code>. Python запоминает тип каждого значения. Кавычки вокруг <code>3</code> превратили бы число в текст.</p>
+        <a class="doc-link" href="https://docs.python.org/3/library/stdtypes.html">Документация Python <span aria-hidden="true">↗</span></a>
+      </section>
+      <footer class="lesson-footer">
+        <button class="read-button" type="button" data-lesson="04" aria-pressed="false" disabled><span aria-hidden="true">✓</span> <span class="read-label">Отметить прочитанной</span></button>
+        <nav class="step-nav" aria-label="Переход между главами">
+          <a href="#chapter-03" rel="prev"><span aria-hidden="true">←</span> Назад</a>
+          <a href="#chapter-05" rel="next">Следующая глава <span aria-hidden="true">→</span></a>
+        </nav>
+      </footer>
+    </article>
+
+    <article id="chapter-05" class="lesson" tabindex="-1" aria-labelledby="title-05">
+      <header class="lesson-header">
+        <p class="eyebrow chapter-number"><span class="pixel"></span> Глава 05 <span class="counter">/ 18</span> <span class="outline-label">Краткий обзор</span></p>
+        <h2 id="title-05">Условия и выбор действий</h2>
+        <p class="lesson-lead">Одна и та же ситуация может привести к разным последствиям в зависимости от запасов или выбора.</p>
+      </header>
+      <section class="theory">
+        <h3>Как это работает</h3>
+        <dl class="term-grid" style="--terms:2">
+          <div class="term"><dt>Условие</dt><dd>Проверка с ответом «да» или «нет». <code>&gt;=</code> означает «больше или равно».</dd></div>
+          <div class="term"><dt>Ветка</dt><dd>Часть кода после <code>if</code> или <code>else</code>. Отступы показывают, какие команды в неё входят.</dd></div>
+        </dl>
+        
+      </section>
+      <section class="practice">
+        <h3>Пример</h3>
+        <p>Возьмём один случай на складе: есть ли два мешка для отправки?</p>
+        <div class="editor" data-source="./python/examples/05.py">
+          <div class="editor-toolbar">
+            <label for="code-05"><span aria-hidden="true">&lt;/&gt;</span> Код Python</label>
+            <div class="editor-actions">
+              <button type="button" class="reset-button" disabled><span aria-hidden="true">↺</span> <span>Исходный код</span></button>
+              <button type="button" class="run-button" disabled><span class="play" aria-hidden="true"></span> Запустить</button>
+            </div>
+          </div>
+          <div class="editor-body">
+            <pre class="line-numbers" aria-hidden="true">1</pre>
+            <div class="editor-field">
+              <pre class="highlighted-code" aria-hidden="true"></pre>
+              <textarea id="code-05" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" disabled></textarea>
+            </div>
+          </div>
+          <div class="output">
+            <p class="output-label"><span aria-hidden="true">›_</span> Результат</p>
+            <pre class="result" aria-live="polite">Здесь появится вывод программы.</pre>
+          </div>
+        </div>
+      </section>
+      <section class="explanation">
+        <h3>Что произошло</h3>
+        <p>При трёх мешках сработала ветка <code>if</code>. При одном мешке выполнится команда под <code>else</code>.</p>
+        <a class="doc-link" href="https://docs.python.org/3/tutorial/controlflow.html#if-statements">Документация Python <span aria-hidden="true">↗</span></a>
+      </section>
+      <footer class="lesson-footer">
+        <button class="read-button" type="button" data-lesson="05" aria-pressed="false" disabled><span aria-hidden="true">✓</span> <span class="read-label">Отметить прочитанной</span></button>
+        <nav class="step-nav" aria-label="Переход между главами">
+          <a href="#chapter-04" rel="prev"><span aria-hidden="true">←</span> Назад</a>
+          <a href="#chapter-06" rel="next">Следующая глава <span aria-hidden="true">→</span></a>
+        </nav>
+      </footer>
+    </article>
+
+    <article id="chapter-06" class="lesson" tabindex="-1" aria-labelledby="title-06">
+      <header class="lesson-header">
+        <p class="eyebrow chapter-number"><span class="pixel"></span> Глава 06 <span class="counter">/ 18</span> <span class="outline-label">Краткий обзор</span></p>
+        <h2 id="title-06">Списки и словари для хранения сцен</h2>
+        <p class="lesson-lead">Опишем несколько отдельных мест и данные, относящиеся к каждому месту.</p>
+      </header>
+      <section class="theory">
+        <h3>Как это работает</h3>
+        <dl class="term-grid" style="--terms:2">
+          <div class="term"><dt>Список</dt><dd>Упорядоченный набор значений в квадратных скобках. Отсчёт позиций начинается с нуля.</dd></div>
+          <div class="term"><dt>Словарь</dt><dd>Набор пар «ключ и значение». По ключу можно получить конкретное поле, например название.</dd></div>
+        </dl>
+        
+      </section>
+      <section class="practice">
+        <h3>Пример</h3>
+        <p>Две карточки мест лежат в одном списке. Каждая карточка — словарь.</p>
+        <div class="editor" data-source="./python/examples/06.py">
+          <div class="editor-toolbar">
+            <label for="code-06"><span aria-hidden="true">&lt;/&gt;</span> Код Python</label>
+            <div class="editor-actions">
+              <button type="button" class="reset-button" disabled><span aria-hidden="true">↺</span> <span>Исходный код</span></button>
+              <button type="button" class="run-button" disabled><span class="play" aria-hidden="true"></span> Запустить</button>
+            </div>
+          </div>
+          <div class="editor-body">
+            <pre class="line-numbers" aria-hidden="true">1</pre>
+            <div class="editor-field">
+              <pre class="highlighted-code" aria-hidden="true"></pre>
+              <textarea id="code-06" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" disabled></textarea>
+            </div>
+          </div>
+          <div class="output">
+            <p class="output-label"><span aria-hidden="true">›_</span> Результат</p>
+            <pre class="result" aria-live="polite">Здесь появится вывод программы.</pre>
+          </div>
+        </div>
+      </section>
+      <section class="explanation">
+        <h3>Что произошло</h3>
+        <p><code>places[0]</code> выбрал первую карточку, а <code>["title"]</code> взял её название.</p>
+        <a class="doc-link" href="https://docs.python.org/3/tutorial/datastructures.html">Документация Python <span aria-hidden="true">↗</span></a>
+      </section>
+      <footer class="lesson-footer">
+        <button class="read-button" type="button" data-lesson="06" aria-pressed="false" disabled><span aria-hidden="true">✓</span> <span class="read-label">Отметить прочитанной</span></button>
+        <nav class="step-nav" aria-label="Переход между главами">
+          <a href="#chapter-05" rel="prev"><span aria-hidden="true">←</span> Назад</a>
+          <a href="#chapter-07" rel="next">Следующая глава <span aria-hidden="true">→</span></a>
+        </nav>
+      </footer>
+    </article>
+
+    <article id="chapter-07" class="lesson" tabindex="-1" aria-labelledby="title-07">
+      <header class="lesson-header">
+        <p class="eyebrow chapter-number"><span class="pixel"></span> Глава 07 <span class="counter">/ 18</span> <span class="outline-label">Краткий обзор</span></p>
+        <h2 id="title-07">Функции</h2>
+        <p class="lesson-lead">Объединим несколько действий под именем, чтобы использовать одно правило повторно.</p>
+      </header>
+      <section class="theory">
+        <h3>Как это работает</h3>
+        <dl class="term-grid" style="--terms:2">
+          <div class="term"><dt>Функция</dt><dd>Именованный фрагмент кода, объявленный с помощью <code>def</code>.</dd></div>
+          <div class="term"><dt>Параметр</dt><dd>Имя внутри скобок в объявлении функции. При вызове в него попадает переданное значение.</dd></div>
+        </dl>
+        
+      </section>
+      <section class="practice">
+        <h3>Пример</h3>
+        <p>Один формат подписи подходит для разных предметов из описи.</p>
+        <div class="editor" data-source="./python/examples/07.py">
+          <div class="editor-toolbar">
+            <label for="code-07"><span aria-hidden="true">&lt;/&gt;</span> Код Python</label>
+            <div class="editor-actions">
+              <button type="button" class="reset-button" disabled><span aria-hidden="true">↺</span> <span>Исходный код</span></button>
+              <button type="button" class="run-button" disabled><span class="play" aria-hidden="true"></span> Запустить</button>
+            </div>
+          </div>
+          <div class="editor-body">
+            <pre class="line-numbers" aria-hidden="true">1</pre>
+            <div class="editor-field">
+              <pre class="highlighted-code" aria-hidden="true"></pre>
+              <textarea id="code-07" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" disabled></textarea>
+            </div>
+          </div>
+          <div class="output">
+            <p class="output-label"><span aria-hidden="true">›_</span> Результат</p>
+            <pre class="result" aria-live="polite">Здесь появится вывод программы.</pre>
+          </div>
+        </div>
+      </section>
+      <section class="explanation">
+        <h3>Что произошло</h3>
+        <p>Один и тот же вызов <code>label()</code> сформировал подписи для двух разных предметов. <code>return</code> вернул готовый текст.</p>
+        <a class="doc-link" href="https://docs.python.org/3/tutorial/controlflow.html#defining-functions">Документация Python <span aria-hidden="true">↗</span></a>
+      </section>
+      <footer class="lesson-footer">
+        <button class="read-button" type="button" data-lesson="07" aria-pressed="false" disabled><span aria-hidden="true">✓</span> <span class="read-label">Отметить прочитанной</span></button>
+        <nav class="step-nav" aria-label="Переход между главами">
+          <a href="#chapter-06" rel="prev"><span aria-hidden="true">←</span> Назад</a>
+          <a href="#chapter-08" rel="next">Следующая глава <span aria-hidden="true">→</span></a>
+        </nav>
+      </footer>
+    </article>
+
+    <article id="chapter-08" class="lesson" tabindex="-1" aria-labelledby="title-08">
+      <header class="lesson-header">
+        <p class="eyebrow chapter-number"><span class="pixel"></span> Глава 08 <span class="counter">/ 18</span> <span class="outline-label">Краткий обзор</span></p>
+        <h2 id="title-08">Кнопки и события на странице</h2>
+        <p class="lesson-lead">Когда читатель нажимает кнопку, страница может вызвать функцию Python.</p>
+      </header>
+      <section class="theory">
+        <h3>Как это работает</h3>
+        <dl class="term-grid" style="--terms:2">
+          <div class="term"><dt>Событие</dt><dd>Сообщение браузера о действии. <code>click</code> означает нажатие.</dd></div>
+          <div class="term"><dt>Обработчик</dt><dd>Функция, назначенная событию. В PyScript <code>@when("click", "#bell")</code> связывает её с элементом <code>id="bell"</code>.</dd></div>
+        </dl>
+        
+      </section>
+      <section class="practice">
+        <h3>Пример</h3>
+        <p>Пример вручную вызывает ту же функцию, которую позже можно связать с HTML-кнопкой.</p>
+        <div class="editor" data-source="./python/examples/08.py">
+          <div class="editor-toolbar">
+            <label for="code-08"><span aria-hidden="true">&lt;/&gt;</span> Код Python</label>
+            <div class="editor-actions">
+              <button type="button" class="reset-button" disabled><span aria-hidden="true">↺</span> <span>Исходный код</span></button>
+              <button type="button" class="run-button" disabled><span class="play" aria-hidden="true"></span> Запустить</button>
+            </div>
+          </div>
+          <div class="editor-body">
+            <pre class="line-numbers" aria-hidden="true">1</pre>
+            <div class="editor-field">
+              <pre class="highlighted-code" aria-hidden="true"></pre>
+              <textarea id="code-08" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" disabled></textarea>
+            </div>
+          </div>
+          <div class="output">
+            <p class="output-label"><span aria-hidden="true">›_</span> Результат</p>
+            <pre class="result" aria-live="polite">Здесь появится вывод программы.</pre>
+          </div>
+        </div>
+      </section>
+      <section class="explanation">
+        <h3>Что произошло</h3>
+        <p>Вызов функции вывел сообщение один раз. В HTML-странице этот вызов заменяется реакцией на событие: <code>from pyscript import when</code>, затем <code>@when(...)</code> перед объявлением обработчика с параметром <code>event</code>.</p>
+        <a class="doc-link" href="https://docs.pyscript.net/2026.7.3/user-guide/events/">Документация PyScript <span aria-hidden="true">↗</span></a>
+      </section>
+      <footer class="lesson-footer">
+        <button class="read-button" type="button" data-lesson="08" aria-pressed="false" disabled><span aria-hidden="true">✓</span> <span class="read-label">Отметить прочитанной</span></button>
+        <nav class="step-nav" aria-label="Переход между главами">
+          <a href="#chapter-07" rel="prev"><span aria-hidden="true">←</span> Назад</a>
+          <a href="#chapter-09" rel="next">Следующая глава <span aria-hidden="true">→</span></a>
+        </nav>
+      </footer>
+    </article>
+
+    <article id="chapter-09" class="lesson" tabindex="-1" aria-labelledby="title-09">
+      <header class="lesson-header">
+        <p class="eyebrow chapter-number"><span class="pixel"></span> Глава 09 <span class="counter">/ 18</span> <span class="outline-label">Краткий обзор</span></p>
+        <h2 id="title-09">DOM: текст, изображения и элементы</h2>
+        <p class="lesson-lead">Через DOM Python может обновлять содержимое уже открытой страницы.</p>
+      </header>
+      <section class="theory">
+        <h3>Как это работает</h3>
+        <dl class="term-grid" style="--terms:2">
+          <div class="term"><dt>DOM</dt><dd>Представление страницы в браузере как связанных элементов: заголовков, абзацев и картинок.</dd></div>
+          <div class="term"><dt>Селектор</dt><dd>Запись для поиска элемента. Например, <code>#notice</code> находит элемент с <code>id="notice"</code>.</dd></div>
+        </dl>
+        
+      </section>
+      <section class="practice">
+        <h3>Пример</h3>
+        <p>Подготовим новое значение заголовка. В редакторе оно выводится текстом. На странице его можно записать через <code>from pyscript import document</code> и <code>document.querySelector("#notice").textContent = title</code>.</p>
+        <div class="editor" data-source="./python/examples/09.py">
+          <div class="editor-toolbar">
+            <label for="code-09"><span aria-hidden="true">&lt;/&gt;</span> Код Python</label>
+            <div class="editor-actions">
+              <button type="button" class="reset-button" disabled><span aria-hidden="true">↺</span> <span>Исходный код</span></button>
+              <button type="button" class="run-button" disabled><span class="play" aria-hidden="true"></span> Запустить</button>
+            </div>
+          </div>
+          <div class="editor-body">
+            <pre class="line-numbers" aria-hidden="true">1</pre>
+            <div class="editor-field">
+              <pre class="highlighted-code" aria-hidden="true"></pre>
+              <textarea id="code-09" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" disabled></textarea>
+            </div>
+          </div>
+          <div class="output">
+            <p class="output-label"><span aria-hidden="true">›_</span> Результат</p>
+            <pre class="result" aria-live="polite">Здесь появится вывод программы.</pre>
+          </div>
+        </div>
+      </section>
+      <section class="explanation">
+        <h3>Что произошло</h3>
+        <p>Пример вывел содержимое новой таблички. У HTML-картинки похожим способом меняют <code>src</code>, чтобы подставить другой файл, и <code>alt</code>, чтобы обновить описание.</p>
+        <a class="doc-link" href="https://docs.pyscript.net/2026.7.3/user-guide/dom/">Документация PyScript <span aria-hidden="true">↗</span></a>
+      </section>
+      <footer class="lesson-footer">
+        <button class="read-button" type="button" data-lesson="09" aria-pressed="false" disabled><span aria-hidden="true">✓</span> <span class="read-label">Отметить прочитанной</span></button>
+        <nav class="step-nav" aria-label="Переход между главами">
+          <a href="#chapter-08" rel="prev"><span aria-hidden="true">←</span> Назад</a>
+          <a href="#chapter-10" rel="next">Следующая глава <span aria-hidden="true">→</span></a>
+        </nav>
+      </footer>
+    </article>
+
+    <article id="chapter-10" class="lesson" tabindex="-1" aria-labelledby="title-10">
+      <header class="lesson-header">
+        <p class="eyebrow chapter-number"><span class="pixel"></span> Глава 10 <span class="counter">/ 18</span> <span class="outline-label">Краткий обзор</span></p>
+        <h2 id="title-10">Состояние персонажа</h2>
+        <p class="lesson-lead">Возраст, запас и доверие могут изменяться по ходу истории. Их удобно держать рядом.</p>
+      </header>
+      <section class="theory">
+        <h3>Как это работает</h3>
+        <dl class="term-grid" style="--terms:2">
+          <div class="term"><dt>Состояние</dt><dd>Текущие значения показателей персонажа на определённый момент.</dd></div>
+          <div class="term"><dt>Показатель</dt><dd>Отдельное поле состояния, например <code>trust</code> — доверие.</dd></div>
+        </dl>
+        
+      </section>
+      <section class="practice">
+        <h3>Пример</h3>
+        <p>Изменим одну запись о вымышленном подмастерье.</p>
+        <div class="editor" data-source="./python/examples/10.py">
+          <div class="editor-toolbar">
+            <label for="code-10"><span aria-hidden="true">&lt;/&gt;</span> Код Python</label>
+            <div class="editor-actions">
+              <button type="button" class="reset-button" disabled><span aria-hidden="true">↺</span> <span>Исходный код</span></button>
+              <button type="button" class="run-button" disabled><span class="play" aria-hidden="true"></span> Запустить</button>
+            </div>
+          </div>
+          <div class="editor-body">
+            <pre class="line-numbers" aria-hidden="true">1</pre>
+            <div class="editor-field">
+              <pre class="highlighted-code" aria-hidden="true"></pre>
+              <textarea id="code-10" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" disabled></textarea>
+            </div>
+          </div>
+          <div class="output">
+            <p class="output-label"><span aria-hidden="true">›_</span> Результат</p>
+            <pre class="result" aria-live="polite">Здесь появится вывод программы.</pre>
+          </div>
+        </div>
+      </section>
+      <section class="explanation">
+        <h3>Что произошло</h3>
+        <p>Запись сохранила возраст и доверие. Запас уменьшился с трёх до двух, а соседние поля остались прежними.</p>
+        <a class="doc-link" href="https://docs.python.org/3/tutorial/datastructures.html#dictionaries">Документация Python <span aria-hidden="true">↗</span></a>
+      </section>
+      <footer class="lesson-footer">
+        <button class="read-button" type="button" data-lesson="10" aria-pressed="false" disabled><span aria-hidden="true">✓</span> <span class="read-label">Отметить прочитанной</span></button>
+        <nav class="step-nav" aria-label="Переход между главами">
+          <a href="#chapter-09" rel="prev"><span aria-hidden="true">←</span> Назад</a>
+          <a href="#chapter-11" rel="next">Следующая глава <span aria-hidden="true">→</span></a>
+        </nav>
+      </footer>
+    </article>
+
+    <article id="chapter-11" class="lesson" tabindex="-1" aria-labelledby="title-11">
+      <header class="lesson-header">
+        <p class="eyebrow chapter-number"><span class="pixel"></span> Глава 11 <span class="counter">/ 18</span> <span class="outline-label">Краткий обзор</span></p>
+        <h2 id="title-11">Сцены и переходы между ними</h2>
+        <p class="lesson-lead">Разберём, как найти следующую карточку по названию перехода.</p>
+      </header>
+      <section class="theory">
+        <h3>Как это работает</h3>
+        <dl class="term-grid" style="--terms:2">
+          <div class="term"><dt>Идентификатор</dt><dd>Короткое уникальное имя записи, например <code>workshop</code>.</dd></div>
+          <div class="term"><dt>Переход</dt><dd>Связь, которая указывает, какую запись открыть следующей.</dd></div>
+        </dl>
+        
+      </section>
+      <section class="practice">
+        <h3>Пример</h3>
+        <p>Условная стрелка «Войти» указывает на мастерскую.</p>
+        <div class="editor" data-source="./python/examples/11.py">
+          <div class="editor-toolbar">
+            <label for="code-11"><span aria-hidden="true">&lt;/&gt;</span> Код Python</label>
+            <div class="editor-actions">
+              <button type="button" class="reset-button" disabled><span aria-hidden="true">↺</span> <span>Исходный код</span></button>
+              <button type="button" class="run-button" disabled><span class="play" aria-hidden="true"></span> Запустить</button>
+            </div>
+          </div>
+          <div class="editor-body">
+            <pre class="line-numbers" aria-hidden="true">1</pre>
+            <div class="editor-field">
+              <pre class="highlighted-code" aria-hidden="true"></pre>
+              <textarea id="code-11" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" disabled></textarea>
+            </div>
+          </div>
+          <div class="output">
+            <p class="output-label"><span aria-hidden="true">›_</span> Результат</p>
+            <pre class="result" aria-live="polite">Здесь появится вывод программы.</pre>
+          </div>
+        </div>
+      </section>
+      <section class="explanation">
+        <h3>Что произошло</h3>
+        <p>По идентификатору <code>workshop</code> Python нашёл подпись следующего места. Глава показывает одну связь между карточками.</p>
+        <a class="doc-link" href="https://docs.python.org/3/tutorial/datastructures.html#dictionaries">Документация Python <span aria-hidden="true">↗</span></a>
+      </section>
+      <footer class="lesson-footer">
+        <button class="read-button" type="button" data-lesson="11" aria-pressed="false" disabled><span aria-hidden="true">✓</span> <span class="read-label">Отметить прочитанной</span></button>
+        <nav class="step-nav" aria-label="Переход между главами">
+          <a href="#chapter-10" rel="prev"><span aria-hidden="true">←</span> Назад</a>
+          <a href="#chapter-12" rel="next">Следующая глава <span aria-hidden="true">→</span></a>
+        </nav>
+      </footer>
+    </article>
+
+    <article id="chapter-12" class="lesson" tabindex="-1" aria-labelledby="title-12">
+      <header class="lesson-header">
+        <p class="eyebrow chapter-number"><span class="pixel"></span> Глава 12 <span class="counter">/ 18</span> <span class="outline-label">Краткий обзор</span></p>
+        <h2 id="title-12">Лента произошедших событий</h2>
+        <p class="lesson-lead">Прошлые события можно показывать в том порядке, в котором они происходили.</p>
+      </header>
+      <section class="theory">
+        <h3>Как это работает</h3>
+        <dl class="term-grid" style="--terms:2">
+          <div class="term"><dt>Журнал</dt><dd>Список записей о том, что уже случилось.</dd></div>
+          <div class="term"><dt>Добавление</dt><dd>Метод <code>append()</code> помещает новое значение в конец списка.</dd></div>
+        </dl>
+        
+      </section>
+      <section class="practice">
+        <h3>Пример</h3>
+        <p>К готовой записи в журнале добавим ещё одну.</p>
+        <div class="editor" data-source="./python/examples/12.py">
+          <div class="editor-toolbar">
+            <label for="code-12"><span aria-hidden="true">&lt;/&gt;</span> Код Python</label>
+            <div class="editor-actions">
+              <button type="button" class="reset-button" disabled><span aria-hidden="true">↺</span> <span>Исходный код</span></button>
+              <button type="button" class="run-button" disabled><span class="play" aria-hidden="true"></span> Запустить</button>
+            </div>
+          </div>
+          <div class="editor-body">
+            <pre class="line-numbers" aria-hidden="true">1</pre>
+            <div class="editor-field">
+              <pre class="highlighted-code" aria-hidden="true"></pre>
+              <textarea id="code-12" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" disabled></textarea>
+            </div>
+          </div>
+          <div class="output">
+            <p class="output-label"><span aria-hidden="true">›_</span> Результат</p>
+            <pre class="result" aria-live="polite">Здесь появится вывод программы.</pre>
+          </div>
+        </div>
+      </section>
+      <section class="explanation">
+        <h3>Что произошло</h3>
+        <p>Цикл <code>for</code> прошёл по списку и вывел старую и новую записи по порядку.</p>
+        <a class="doc-link" href="https://docs.python.org/3/tutorial/datastructures.html#more-on-lists">Документация Python <span aria-hidden="true">↗</span></a>
+      </section>
+      <footer class="lesson-footer">
+        <button class="read-button" type="button" data-lesson="12" aria-pressed="false" disabled><span aria-hidden="true">✓</span> <span class="read-label">Отметить прочитанной</span></button>
+        <nav class="step-nav" aria-label="Переход между главами">
+          <a href="#chapter-11" rel="prev"><span aria-hidden="true">←</span> Назад</a>
+          <a href="#chapter-13" rel="next">Следующая глава <span aria-hidden="true">→</span></a>
+        </nav>
+      </footer>
+    </article>
+
+    <article id="chapter-13" class="lesson" tabindex="-1" aria-labelledby="title-13">
+      <header class="lesson-header">
+        <p class="eyebrow chapter-number"><span class="pixel"></span> Глава 13 <span class="counter">/ 18</span> <span class="outline-label">Краткий обзор</span></p>
+        <h2 id="title-13">Случайный выбор роли или эпохи</h2>
+        <p class="lesson-lead">Можно выбрать один из заранее подготовленных вариантов, чтобы разные читатели начинали с разных карточек.</p>
+      </header>
+      <section class="theory">
+        <h3>Как это работает</h3>
+        <dl class="term-grid" style="--terms:2">
+          <div class="term"><dt>Модуль</dt><dd>Набор готовых возможностей, который подключают через <code>import</code>.</dd></div>
+          <div class="term"><dt>Случайный выбор</dt><dd><code>choice()</code> берёт один элемент из непустого списка.</dd></div>
+        </dl>
+        
+      </section>
+      <section class="practice">
+        <h3>Пример</h3>
+        <p>Случайно выберем роль из трёх вымышленных учебных карточек.</p>
+        <div class="editor" data-source="./python/examples/13.py">
+          <div class="editor-toolbar">
+            <label for="code-13"><span aria-hidden="true">&lt;/&gt;</span> Код Python</label>
+            <div class="editor-actions">
+              <button type="button" class="reset-button" disabled><span aria-hidden="true">↺</span> <span>Исходный код</span></button>
+              <button type="button" class="run-button" disabled><span class="play" aria-hidden="true"></span> Запустить</button>
+            </div>
+          </div>
+          <div class="editor-body">
+            <pre class="line-numbers" aria-hidden="true">1</pre>
+            <div class="editor-field">
+              <pre class="highlighted-code" aria-hidden="true"></pre>
+              <textarea id="code-13" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" disabled></textarea>
+            </div>
+          </div>
+          <div class="output">
+            <p class="output-label"><span aria-hidden="true">›_</span> Результат</p>
+            <pre class="result" aria-live="polite">Здесь появится вывод программы.</pre>
+          </div>
+        </div>
+      </section>
+      <section class="explanation">
+        <h3>Что произошло</h3>
+        <p>Python вывел одну из перечисленных ролей. При повторном запуске результат может совпасть с предыдущим.</p>
+        <a class="doc-link" href="https://docs.python.org/3/library/random.html#random.choice">Документация Python <span aria-hidden="true">↗</span></a>
+      </section>
+      <footer class="lesson-footer">
+        <button class="read-button" type="button" data-lesson="13" aria-pressed="false" disabled><span aria-hidden="true">✓</span> <span class="read-label">Отметить прочитанной</span></button>
+        <nav class="step-nav" aria-label="Переход между главами">
+          <a href="#chapter-12" rel="prev"><span aria-hidden="true">←</span> Назад</a>
+          <a href="#chapter-14" rel="next">Следующая глава <span aria-hidden="true">→</span></a>
+        </nav>
+      </footer>
+    </article>
+
+    <article id="chapter-14" class="lesson" tabindex="-1" aria-labelledby="title-14">
+      <header class="lesson-header">
+        <p class="eyebrow chapter-number"><span class="pixel"></span> Глава 14 <span class="counter">/ 18</span> <span class="outline-label">Краткий обзор</span></p>
+        <h2 id="title-14">Несколько вариантов концовки</h2>
+        <p class="lesson-lead">Итоговую подпись можно выбирать по одному или нескольким показателям.</p>
+      </header>
+      <section class="theory">
+        <h3>Как это работает</h3>
+        <dl class="term-grid" style="--terms:2">
+          <div class="term"><dt>Порог</dt><dd>Значение, при котором меняется результат проверки.</dd></div>
+          <div class="term"><dt>elif</dt><dd>Дополнительная проверка, если предыдущая ветка не подошла.</dd></div>
+        </dl>
+        
+      </section>
+      <section class="practice">
+        <h3>Пример</h3>
+        <p>Упрощённое правило завершения выдаёт одну из трёх подписей в зависимости от доверия.</p>
+        <div class="editor" data-source="./python/examples/14.py">
+          <div class="editor-toolbar">
+            <label for="code-14"><span aria-hidden="true">&lt;/&gt;</span> Код Python</label>
+            <div class="editor-actions">
+              <button type="button" class="reset-button" disabled><span aria-hidden="true">↺</span> <span>Исходный код</span></button>
+              <button type="button" class="run-button" disabled><span class="play" aria-hidden="true"></span> Запустить</button>
+            </div>
+          </div>
+          <div class="editor-body">
+            <pre class="line-numbers" aria-hidden="true">1</pre>
+            <div class="editor-field">
+              <pre class="highlighted-code" aria-hidden="true"></pre>
+              <textarea id="code-14" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" disabled></textarea>
+            </div>
+          </div>
+          <div class="output">
+            <p class="output-label"><span aria-hidden="true">›_</span> Результат</p>
+            <pre class="result" aria-live="polite">Здесь появится вывод программы.</pre>
+          </div>
+        </div>
+      </section>
+      <section class="explanation">
+        <h3>Что произошло</h3>
+        <p>Для значения <code>2</code> подошла вторая проверка. В цепочке выбирается первая подходящая ветка.</p>
+        <a class="doc-link" href="https://docs.python.org/3/tutorial/controlflow.html#if-statements">Документация Python <span aria-hidden="true">↗</span></a>
+      </section>
+      <footer class="lesson-footer">
+        <button class="read-button" type="button" data-lesson="14" aria-pressed="false" disabled><span aria-hidden="true">✓</span> <span class="read-label">Отметить прочитанной</span></button>
+        <nav class="step-nav" aria-label="Переход между главами">
+          <a href="#chapter-13" rel="prev"><span aria-hidden="true">←</span> Назад</a>
+          <a href="#chapter-15" rel="next">Следующая глава <span aria-hidden="true">→</span></a>
+        </nav>
+      </footer>
+    </article>
+
+    <article id="chapter-15" class="lesson" tabindex="-1" aria-labelledby="title-15">
+      <header class="lesson-header">
+        <p class="eyebrow chapter-number"><span class="pixel"></span> Глава 15 <span class="counter">/ 18</span> <span class="outline-label">Краткий обзор</span></p>
+        <h2 id="title-15">Подключение изображений и пиксельной графики</h2>
+        <p class="lesson-lead">Картинки удобно хранить в отдельной папке и подключать относительным путём.</p>
+      </header>
+      <section class="theory">
+        <h3>Как это работает</h3>
+        <dl class="term-grid" style="--terms:2">
+          <div class="term"><dt>Атрибут src</dt><dd>Адрес файла в теге <code>&lt;img&gt;</code>. Сначала браузер ищет его по указанному адресу.</dd></div>
+          <div class="term"><dt>Атрибут alt</dt><dd>Краткое текстовое описание изображения. CSS <code>image-rendering: pixelated</code> помогает сохранить резкость пикселей при увеличении.</dd></div>
+        </dl>
+        
+      </section>
+      <section class="practice">
+        <h3>Пример</h3>
+        <p>Код выведет пример адреса. В готовой странице положите файл по этому адресу и укажите <code>&lt;img src="images/lantern.png" alt="Горящий фонарь"&gt;</code>.</p>
+        <div class="editor" data-source="./python/examples/15.py">
+          <div class="editor-toolbar">
+            <label for="code-15"><span aria-hidden="true">&lt;/&gt;</span> Код Python</label>
+            <div class="editor-actions">
+              <button type="button" class="reset-button" disabled><span aria-hidden="true">↺</span> <span>Исходный код</span></button>
+              <button type="button" class="run-button" disabled><span class="play" aria-hidden="true"></span> Запустить</button>
+            </div>
+          </div>
+          <div class="editor-body">
+            <pre class="line-numbers" aria-hidden="true">1</pre>
+            <div class="editor-field">
+              <pre class="highlighted-code" aria-hidden="true"></pre>
+              <textarea id="code-15" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" disabled></textarea>
+            </div>
+          </div>
+          <div class="output">
+            <p class="output-label"><span aria-hidden="true">›_</span> Результат</p>
+            <pre class="result" aria-live="polite">Здесь появится вывод программы.</pre>
+          </div>
+        </div>
+      </section>
+      <section class="explanation">
+        <h3>Что произошло</h3>
+        <p>Python собрал путь к условному файлу. Чтобы увидеть изображение, HTML должен получить этот путь в <code>src</code>, а файл должен существовать.</p>
+        <a class="doc-link" href="https://developer.mozilla.org/ru/docs/Web/HTML/Reference/Elements/img">Справочник MDN <span aria-hidden="true">↗</span></a>
+      </section>
+      <footer class="lesson-footer">
+        <button class="read-button" type="button" data-lesson="15" aria-pressed="false" disabled><span aria-hidden="true">✓</span> <span class="read-label">Отметить прочитанной</span></button>
+        <nav class="step-nav" aria-label="Переход между главами">
+          <a href="#chapter-14" rel="prev"><span aria-hidden="true">←</span> Назад</a>
+          <a href="#chapter-16" rel="next">Следующая глава <span aria-hidden="true">→</span></a>
+        </nav>
+      </footer>
+    </article>
+
+    <article id="chapter-16" class="lesson" tabindex="-1" aria-labelledby="title-16">
+      <header class="lesson-header">
+        <p class="eyebrow chapter-number"><span class="pixel"></span> Глава 16 <span class="counter">/ 18</span> <span class="outline-label">Краткий обзор</span></p>
+        <h2 id="title-16">Сохранение прогресса в браузере</h2>
+        <p class="lesson-lead">Данные можно сохранить на устройстве, чтобы они пережили обновление страницы.</p>
+      </header>
+      <section class="theory">
+        <h3>Как это работает</h3>
+        <dl class="term-grid" style="--terms:2">
+          <div class="term"><dt>localStorage</dt><dd>Браузерное хранилище пар «ключ и строка». В PyScript на странице доступно через <code>from pyscript import window</code> и <code>window.localStorage</code>.</dd></div>
+          <div class="term"><dt>JSON</dt><dd>Текстовая форма данных. <code>json.dumps()</code> превращает словарь в строку, а <code>json.loads()</code> читает его обратно.</dd></div>
+        </dl>
+        
+      </section>
+      <section class="practice">
+        <h3>Пример</h3>
+        <p>Пример подготавливает строку для сохранения. На странице её передают в <code>window.localStorage.setItem("archive", saved)</code>, а читают через <code>getItem("archive")</code>.</p>
+        <div class="editor" data-source="./python/examples/16.py">
+          <div class="editor-toolbar">
+            <label for="code-16"><span aria-hidden="true">&lt;/&gt;</span> Код Python</label>
+            <div class="editor-actions">
+              <button type="button" class="reset-button" disabled><span aria-hidden="true">↺</span> <span>Исходный код</span></button>
+              <button type="button" class="run-button" disabled><span class="play" aria-hidden="true"></span> Запустить</button>
+            </div>
+          </div>
+          <div class="editor-body">
+            <pre class="line-numbers" aria-hidden="true">1</pre>
+            <div class="editor-field">
+              <pre class="highlighted-code" aria-hidden="true"></pre>
+              <textarea id="code-16" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" disabled></textarea>
+            </div>
+          </div>
+          <div class="output">
+            <p class="output-label"><span aria-hidden="true">›_</span> Результат</p>
+            <pre class="result" aria-live="polite">Здесь появится вывод программы.</pre>
+          </div>
+        </div>
+      </section>
+      <section class="explanation">
+        <h3>Что произошло</h3>
+        <p>Редактор показал строку JSON и прочитал из неё число обратно. Отметки в оглавлении этой методички тоже хранятся через localStorage.</p>
+        <a class="doc-link" href="https://developer.mozilla.org/ru/docs/Web/API/Window/localStorage">Справочник MDN <span aria-hidden="true">↗</span></a>
+      </section>
+      <footer class="lesson-footer">
+        <button class="read-button" type="button" data-lesson="16" aria-pressed="false" disabled><span aria-hidden="true">✓</span> <span class="read-label">Отметить прочитанной</span></button>
+        <nav class="step-nav" aria-label="Переход между главами">
+          <a href="#chapter-15" rel="prev"><span aria-hidden="true">←</span> Назад</a>
+          <a href="#chapter-17" rel="next">Следующая глава <span aria-hidden="true">→</span></a>
+        </nav>
+      </footer>
+    </article>
+
+    <article id="chapter-17" class="lesson" tabindex="-1" aria-labelledby="title-17">
+      <header class="lesson-header">
+        <p class="eyebrow chapter-number"><span class="pixel"></span> Глава 17 <span class="counter">/ 18</span> <span class="outline-label">Краткий обзор</span></p>
+        <h2 id="title-17">Проверка сайта и поиск ошибок</h2>
+        <p class="lesson-lead">По сообщению и номеру строки можно понять, где Python остановился.</p>
+      </header>
+      <section class="theory">
+        <h3>Как это работает</h3>
+        <dl class="term-grid" style="--terms:2">
+          <div class="term"><dt>Синтаксис</dt><dd>Правила записи команд. Например, открытой кавычке нужна закрывающая.</dd></div>
+          <div class="term"><dt>Исключение</dt><dd>Ошибка во время выполнения кода, например обращение к неизвестному имени.</dd></div>
+        </dl>
+        
+      </section>
+      <section class="practice">
+        <h3>Пример</h3>
+        <p>В примере оставлена опечатка в имени <code>bag</code>. Она специально показывает, как читать область результата.</p>
+        <div class="editor" data-source="./python/examples/17.py">
+          <div class="editor-toolbar">
+            <label for="code-17"><span aria-hidden="true">&lt;/&gt;</span> Код Python</label>
+            <div class="editor-actions">
+              <button type="button" class="reset-button" disabled><span aria-hidden="true">↺</span> <span>Исходный код</span></button>
+              <button type="button" class="run-button" disabled><span class="play" aria-hidden="true"></span> Запустить</button>
+            </div>
+          </div>
+          <div class="editor-body">
+            <pre class="line-numbers" aria-hidden="true">1</pre>
+            <div class="editor-field">
+              <pre class="highlighted-code" aria-hidden="true"></pre>
+              <textarea id="code-17" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" disabled></textarea>
+            </div>
+          </div>
+          <div class="output">
+            <p class="output-label"><span aria-hidden="true">›_</span> Результат</p>
+            <pre class="result" aria-live="polite">Здесь появится вывод программы.</pre>
+          </div>
+        </div>
+      </section>
+      <section class="explanation">
+        <h3>Что произошло</h3>
+        <p>Python сообщит <code>NameError</code> и укажет на команду <code>print</code>. Имена <code>bag</code> и <code>bags</code> для него разные.</p>
+        <a class="doc-link" href="https://docs.python.org/3/tutorial/errors.html">Документация Python <span aria-hidden="true">↗</span></a>
+      </section>
+      <footer class="lesson-footer">
+        <button class="read-button" type="button" data-lesson="17" aria-pressed="false" disabled><span aria-hidden="true">✓</span> <span class="read-label">Отметить прочитанной</span></button>
+        <nav class="step-nav" aria-label="Переход между главами">
+          <a href="#chapter-16" rel="prev"><span aria-hidden="true">←</span> Назад</a>
+          <a href="#chapter-18" rel="next">Следующая глава <span aria-hidden="true">→</span></a>
+        </nav>
+      </footer>
+    </article>
+
+    <article id="chapter-18" class="lesson" tabindex="-1" aria-labelledby="title-18">
+      <header class="lesson-header">
+        <p class="eyebrow chapter-number"><span class="pixel"></span> Глава 18 <span class="counter">/ 18</span> <span class="outline-label">Краткий обзор</span></p>
+        <h2 id="title-18">Публикация проекта по ссылке</h2>
+        <p class="lesson-lead">На статическом хостинге браузер читателя загружает те же файлы, что и при локальной проверке.</p>
+      </header>
+      <section class="theory">
+        <h3>Как это работает</h3>
+        <dl class="term-grid" style="--terms:2">
+          <div class="term"><dt>Статический хостинг</dt><dd>Размещение готовых HTML, CSS, JS, Python и других файлов по веб-адресу.</dd></div>
+          <div class="term"><dt>Относительный путь</dt><dd>Путь от текущей страницы, который сохраняется при размещении проекта в подпапке.</dd></div>
+        </dl>
+        
+      </section>
+      <section class="practice">
+        <h3>Пример</h3>
+        <p>Представим адрес в учебном примере. Перед размещением стоит открыть локальный сайт, проверить запуск кода и загрузку картинок, а после размещения повторить проверку по новой ссылке.</p>
+        <div class="editor" data-source="./python/examples/18.py">
+          <div class="editor-toolbar">
+            <label for="code-18"><span aria-hidden="true">&lt;/&gt;</span> Код Python</label>
+            <div class="editor-actions">
+              <button type="button" class="reset-button" disabled><span aria-hidden="true">↺</span> <span>Исходный код</span></button>
+              <button type="button" class="run-button" disabled><span class="play" aria-hidden="true"></span> Запустить</button>
+            </div>
+          </div>
+          <div class="editor-body">
+            <pre class="line-numbers" aria-hidden="true">1</pre>
+            <div class="editor-field">
+              <pre class="highlighted-code" aria-hidden="true"></pre>
+              <textarea id="code-18" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" disabled></textarea>
+            </div>
+          </div>
+          <div class="output">
+            <p class="output-label"><span aria-hidden="true">›_</span> Результат</p>
+            <pre class="result" aria-live="polite">Здесь появится вывод программы.</pre>
+          </div>
+        </div>
+      </section>
+      <section class="explanation">
+        <h3>Что произошло</h3>
+        <p>Python напечатал условный адрес стартовой страницы. Реальный адрес выдаст выбранный хостинг. Документация PyScript описывает раздачу файлов с веб-сервера.</p>
+        <a class="doc-link" href="https://docs.pyscript.net/2026.7.3/beginning-pyscript/#from-a-web-server">Документация PyScript <span aria-hidden="true">↗</span></a>
+      </section>
+      <footer class="lesson-footer">
+        <button class="read-button" type="button" data-lesson="18" aria-pressed="false" disabled><span aria-hidden="true">✓</span> <span class="read-label">Отметить прочитанной</span></button>
+        <nav class="step-nav" aria-label="Переход между главами">
+          <a href="#chapter-17" rel="prev"><span aria-hidden="true">←</span> Назад</a>
+          <a href="#chapter-01">К первой главе <span aria-hidden="true">↑</span></a>
+        </nav>
+      </footer>
+    </article>
+      <div class="main-footer"><span>PyScript с нуля</span><a href="https://docs.pyscript.net/2026.7.3/">PyScript 2026.7.3 <span aria-hidden="true">↗</span></a></div>
+    </main>
+  </div>
+  <script type="mpy" src="./python/progress.py"></script>
+</body>
+</html>
