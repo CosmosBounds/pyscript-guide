@@ -362,3 +362,20 @@ nav a:last-child {color:#ffd2a7;box-shadow:inset 0 0 0 1px #e6aa754a}
 .finals a {flex:1 1 235px;padding:16px}
 @media(max-width:779px){.atlas .polar{font-size:13px;padding:6px 12px}.atlas{min-height:640px}}
 @media(min-width:780px) and (max-height:840px){.atlas .dock{left:auto;right:2%;transform:none}}
+#startZero {display:block;width:fit-content;margin:20px 0 12px;color:#ffdaa7;font-weight:650;border-bottom:1px dashed #aa825a}
+.zeroPath,.zero>div {background:linear-gradient(125deg,#20382e,#182920);border:1px solid #42634c;border-radius:20px;padding:20px;min-width:0}
+.zeroPath {margin-top:20px}
+.zeroPath h3,.zero h1 {margin:6px 0!important;font-size:clamp(23px,2vw,32px)!important;letter-spacing:-.03em}
+.zeroPath>div,.zero {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.zeroPath a {border-radius:12px;background:#10211b;padding:12px;color:#d7fdb9}
+.zeroPath a:hover {background:#31503b}
+.zero>div+div {background:#34281f;border-color:#694b36}
+.zero p,.zero li,.zeroPath p {font-size:16px;line-height:1.55;color:#f0f3e8;margin:6px 0}
+.zero ol {padding-left:22px;margin:8px 0 14px}
+.zero summary {color:#cef8a1;font-size:14px;cursor:pointer}
+.zero pre {overflow:auto;font-size:13px}
+.zero button {background:#58412f;color:#ffe4c5;padding:8px 14px;margin:3px}
+#assist {background:#ffd7a4;color:#302216}
+#work .coach {padding:12px 0;color:#d5f7bc;flex-wrap:wrap}
+#nextZero {padding:8px 14px;background:#cafa90;color:#12241b;border-radius:18px;font-weight:bold}
+@media(max-width:780px){.zero,.zeroPath>div{grid-template-columns:1fr}.zero>div{padding:14px}}
