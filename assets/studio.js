@@ -209,14 +209,51 @@ function checkpointTools(root,key,fields,restore){
     render();
 }
 
+const grandTasks=[
+    {
+        "id": 361,
+        "title": "Полярный атлас",
+        "name": "Полярный атлас",
+        "project": "Северный полюс",
+        "description": "Создай интерактивную карту звёздного неба. Введи название звезды, выбери точку на Canvas и сохрани её. Поиск должен подсвечивать найденную звезду. Добавь соединение звёзд в созвездия и отмену последнего действия.",
+        "goal": "На Canvas отображаются звёзды и линии созвездий.",
+        "extra": "Поиск выделяет звезду, отмена возвращает прошлое состояние.",
+        "note": "Сохраняй координаты как доли ширины и высоты холста. При изменении размера заново рисуй карту из списка звёзд. У каждой звезды должен быть постоянный идентификатор, чтобы связи сохранялись после удаления соседних точек.",
+        "example": "def position(event, canvas):\n    box = canvas.getBoundingClientRect()\n    x = (event.clientX - box.left) / box.width\n    y = (event.clientY - box.top) / box.height\n    return x, y",
+        "hint": "Добавь обработчик @when(\"click\", \"#plot\"). Перед каждым изменением сохраняй копию карты для отмены.",
+        "topic": "Северный полюс",
+        "moduleIndex": 11,
+        "level": 3,
+        "color": "#151618",
+        "url": "playground.html?task=361"
+    },
+    {
+        "id": 362,
+        "title": "Южная станция",
+        "name": "Южная станция",
+        "project": "Южный полюс",
+        "description": "Собери пульт управления полярной станцией. На старте есть 100 кВт·ч. Добавь приборы с разной мощностью, переключатели и кнопку «Следующий час». Строй график запаса энергии и предупреждай при остатке меньше 20 кВт·ч.",
+        "goal": "За час вычитается суммарный расход включённых приборов.",
+        "extra": "График обновляется, при нуле станция отключается.",
+        "note": "Раздели расчёт и отображение. Один шаг симуляции равен часу. Для каждого шага добавляй остаток энергии в историю, затем обновляй шкалу и график. Храни состояние станции в одном словаре.",
+        "example": "def next_hour(energy, devices):\n    load = sum(d[\"kw\"] for d in devices\n               if d[\"on\"])\n    return max(0, energy - load)",
+        "hint": "Начни с двух устройств по 4 и 7 кВт. Через час при обоих включённых устройствах должно остаться 89 кВт·ч.",
+        "topic": "Южный полюс",
+        "moduleIndex": 11,
+        "level": 3,
+        "color": "#151618",
+        "url": "playground.html?task=362"
+    }
+];
+const allTasks=tasks.concat(grandTasks);
 function workshop(){
     const params=new URLSearchParams(location.search);
-    const task=tasks.find(t=>String(t.id)===params.get("task"));
+    const task=allTasks.find(t=>String(t.id)===params.get("task"));
     const consoleView=document.querySelector(".playground-main");
     if(params.has("console")){
         consoleView.hidden=false;
         const old=params.get("console");
-        if(/^[1-9]\d*$/.test(old) && Number(old)<=360){
+        if(/^[1-9]\d*$/.test(old) && Number(old)<=362){
             const editor=consoleView.querySelector(".editor");
             editor.dataset.draftKey+="."+old;
             editor.dataset.source="./python/task.py";
@@ -267,7 +304,7 @@ def handle(event):
     <button id="go" ${intro?'hidden':''}>${analytics?"Добавить":"Показать"} →</button>
   </div>
   <small>Результат</small>
-  <output id="result" aria-live="polite">${intro?"Напиши код во вкладке Python и нажми «Запустить».":analytics?"Введи число и нажми «Добавить».":"Измени название и нажми «Показать»."}</output>${task?.moduleIndex===10?'\n  <canvas id="plot" width="300" height="180"></canvas>':''}
+  <output id="result" aria-live="polite">${intro?"Напиши код во вкладке Python и нажми «Запустить».":analytics?"Введи число и нажми «Добавить».":"Измени название и нажми «Показать»."}</output>${task?.moduleIndex===10 || task?.level===3?'\n  <canvas id="plot" width="300" height="180"></canvas>':''}
 </section>
 </main>`,
         `:root { --ink: ${color}; }
@@ -294,12 +331,12 @@ canvas { max-width: 100%; }
     ];
     if(task){
         document.title=task.name+" · PyStudio";
-        const prev=tasks[task.id-2],next=tasks[task.id];
+        const prev=allTasks[task.id-2],next=allTasks[task.id];
         const checks=readChecks(task.id);
-        const criteria=[task.goal,task.extra,practiceChecks[task.moduleIndex]];
+        const criteria=[task.goal,task.extra,task.level===3?"После перезагрузки проект восстанавливается из сохранённых данных.":practiceChecks[task.moduleIndex]];
         root.querySelector("#assignment").innerHTML=`
             <div class="steps"><a href="./#tasks">← Все задания</a>
-                <span>Модуль ${task.moduleIndex+1} из 12 · ${task.topic}</span>
+                <span>${task.level===3?'Гранд-задача':'Модуль '+(task.moduleIndex+1)+' из 12'} · ${task.topic}</span>
                 <div>${prev?`<a href="${prev.url}">← № ${prev.id}</a>`:""}
                 ${next?`<a href="${next.url}">№ ${next.id} →</a>`:""}</div>
             </div>
@@ -308,7 +345,7 @@ canvas { max-width: 100%; }
                 <div><p>${escapeMarkup(task.note)}</p><pre>${escapeMarkup(task.example)}</pre></div>
             </details>
             <div class="brief">
-              <div><small style="color:${colors[task.level]}">№ ${task.id} · ${levels[task.level]}</small>
+              <div><small style="color:${colors[task.level]||'#ffda94'}">№ ${task.id} · ${levels[task.level]||'Гранд-задача'}</small>
                 <h1>${task.name}</h1><p>${escapeMarkup(task.description)}</p>
                 <details><summary>Подсказка</summary><p>${escapeMarkup(task.hint)}</p></details>
               </div>
@@ -340,6 +377,12 @@ canvas { max-width: 100%; }
     }
     function fill(values){
         fields.forEach((field,i)=>field.value=values[i]);
+    }
+
+    if(task?.level===3){
+        starter[0]=starter[0].replace("Название проекта",task.id===361?"Название звезды":"Название прибора").replace('value="'+project+'"','placeholder="Введите название"').replace("Показать →","Добавить →").replace("Измени название и нажми «Показать».","Добавь первый элемент, затем нарисуй его на холсте.");
+        starter[1]+="\ncanvas { display:block; margin-top:14px; background:#0b141a; border-radius:12px; }";
+        starter[2]=starter[2].replace("@when", 'canvas = document.querySelector("#plot")\nctx = canvas.getContext("2d")\nstate = load_data() or {}\n\n@when');
     }
     const draft=load(key,starter);
     fill(draft.every((value,i)=>value===previousStarter[i])?starter:draft);
@@ -473,6 +516,10 @@ function catalog() {
     search.oninput = render;
     window.addEventListener("pageshow",render);
     render();
+    const finals=document.createElement("div");
+    finals.className="finals";
+    finals.innerHTML=grandTasks.map(t=>'<a href="'+t.url+'">✦ Гранд-задача № '+t.id+' · '+t.name+' ↗</a>').join("");
+    document.querySelector("#exercises").before(finals);
     const library = document.querySelector("#library");
     for (const topic of topics.slice(1)) {
         const task = tasks.find(item=>item.topic===topic);
@@ -521,6 +568,14 @@ function globe(canvas) {
         groups.append(button);
     });
     canvas.after(groups);
+    const poles=grandTasks.map((task,i)=>{
+        const link=document.createElement("a");
+        link.href=task.url;
+        link.className="polar";
+        link.innerHTML='<b>✦</b><span><small>Гранд-задача '+(i+1)+'</small>'+task.title+'</span>↗';
+        canvas.after(link);
+        return link;
+    });
     let visible=[], selected=null;
     const pointers = new Map();
     const clamp = (x,min,max)=>Math.max(min,Math.min(x,max));
@@ -605,6 +660,30 @@ function globe(canvas) {
             t.name.split(" · ").forEach((line,i)=>ctx.fillText(line,-42,8+i*14,85));
         }
     }
+    // Render the atmosphere and orbital paths once, then rescale with the globe.
+    const sky=document.createElement("canvas");
+    sky.width=sky.height=1200;
+    const g=sky.getContext("2d");
+    g.translate(600,600);
+    const aura=g.createRadialGradient(0,0,0,0,0,600);
+    ["#fffce2","#fff3a4","#ffb65c","#c77a32","#2f8074","#10453f","#133e38","#77faca88","#5becc525","#53eeb900"].forEach((c,i)=>
+        aura.addColorStop([0,.07,.115,.12,.21,.36,.66,.69,.74,1][i],c));
+    g.fillStyle=aura;
+    g.fillRect(-600,-600,1200,1200);
+    for(const [a,b,r] of [[565,204,-.36],[506,301,.58],[438,438,0],[162,162,0],[112,112,0]]){
+        g.save();
+        g.rotate(r);
+        g.beginPath();
+        g.ellipse(0,0,a,b,0,0,2*PI);
+        g.lineWidth=1.6;
+        g.strokeStyle="#b9ffdf60";
+        g.stroke();
+        g.fillStyle="#ffda91";
+        g.beginPath();
+        g.arc(a,0,5,0,2*PI);
+        g.fill();
+        g.restore();
+    }
     function draw() {
         if (!canvas.clientWidth) return;
         const width=canvas.clientWidth, height=canvas.clientHeight;
@@ -618,10 +697,27 @@ function globe(canvas) {
         const narrow=width<780;
         const cx = width * (narrow ? .5 : .59);
         const cy = height * (narrow ? (.49-.17*clamp((zoom-1)/.9,0,1)) : .47);
-        radius=Math.min(width * (narrow ? .46 : .39),height*.43)*zoom;
+        radius=Math.min(width * (narrow ? .46 : .39),narrow ? height*.5-161 : height*.43)*zoom;
+        const extent=radius/.69;
+        const overview=clamp((1.65-zoom)/.65,0,1);
+        if(overview>0){
+            ctx.globalAlpha=overview;
+            ctx.drawImage(sky,cx-extent,cy-extent,extent*2,extent*2);
+            ctx.globalAlpha=1;
+        }
+        const pitchSin=sin(pitch), pitchCos=cos(pitch);
+        poles.forEach((link,i)=>{
+            const sign=i?1:-1;
+            const y=cy+sign*radius*.966*pitchCos;
+            const hide=zoom>1.3 || sign*pitchSin<-.16 || y<24 || y>height-24;
+            if(link.hidden!==hide) link.hidden=hide;
+            if(!hide){
+                const pos="translate("+Math.round(cx)+"px,"+Math.round(y)+"px) translate(-50%,-50%)";
+                if(link.style.transform!==pos) link.style.transform=pos;
+            }
+        });
         const halfWidth=width/2+radius*.17;
         const halfHeight=height/2+radius*.17;
-        const pitchSin=sin(pitch), pitchCos=cos(pitch);
         visible=[];
         for (const p of points) {
             const angle=p.lon+yaw;
@@ -639,8 +735,8 @@ function globe(canvas) {
             visible.push(p);
         }
 
-        if(zoom<=1.3) select(null);
-        else if(!pointers.size && Math.abs(target.yaw-yaw)+Math.abs(target.pitch-pitch)<.025) {
+        if(zoom<=1.3 && target.zoom<=1.3) select(null);
+        else if(zoom>1.3 && !pointers.size && Math.abs(target.yaw-yaw)+Math.abs(target.pitch-pitch)<.025) {
             select(visible.reduce((best,p)=>!best || p.z>best.z ? p : best,null));
         }
         const sheet=sheets[zoom>1.3 ? 1 : 0];
@@ -655,8 +751,16 @@ function globe(canvas) {
             ctx.transform(cos(angle), sin(angle)*sin(pitch),
                 -sin(p.lat)*sin(angle), cos(p.lat)*cos(pitch)+sin(p.lat)*cos(angle)*sin(pitch), 0, 0);
             ctx.scale(radius*p.width/100,size/100);
-            ctx.globalAlpha=Math.min(1,(p.z-.055)*7)*(.22+.78*p.z*p.z);
+            ctx.globalAlpha=Math.min(1,(p.z-.055)*7)*(.22+.78*p.z*p.z)*(1-overview*(.08+.81*Math.max(0,1-(1-p.z)*14)));
             ctx.drawImage(sheet,p.left,p.top,200,148,-50,-37,100,74);
+            if(overview && p.z>.96){
+                ctx.globalAlpha=overview*Math.min(1,(p.z-.96)*50);
+                ctx.font="bold 21px monospace";
+                ctx.fillStyle="#10221d";
+                ctx.fillRect(-46,-30,65,24);
+                ctx.fillStyle=colors[t.level];
+                ctx.fillText("№"+t.id,-42,-10);
+            }
             if(p===selected){
                 ctx.strokeStyle=colors[t.level];
                 ctx.lineWidth=3;
@@ -682,6 +786,7 @@ function globe(canvas) {
     }
     function focusPoint(p) {
         if(!p) return;
+        select(p);
         turnTo(-p.lon);
         target.pitch=p.lat;
         target.zoom=Math.max(2.4,target.zoom);
@@ -689,6 +794,7 @@ function globe(canvas) {
     }
     function resize(value) {
         target.zoom=clamp(value,1,6);
+        if(target.zoom<=1.3) select(null);
         motion(false);
     }
     function nearest(event) {
@@ -801,6 +907,18 @@ if(document.querySelector("#library")){
     },20000);
     catalog();
     globe(document.querySelector("canvas"));
+    function updateProgress(){
+        const states=tasks.map(t=>readChecks(t.id));
+        const count=states.filter(row=>row.every(Boolean)).length;
+        document.querySelector("#completed").textContent=count+" из 360";
+        document.querySelector(".journey progress").value=count;
+        const next=tasks.find((t,i)=>states[i].some(Boolean)&&!states[i].every(Boolean))||tasks.find((t,i)=>!states[i].every(Boolean));
+        const link=document.querySelector(".intro .cta");
+        link.href=next?.url||"#tasks";
+        link.textContent=!next?"Повторить задания →":count||states.some(row=>row.some(Boolean))?"Продолжить · № "+next.id+" →":"Начать практику →";
+    }
+    window.addEventListener("pageshow",updateProgress);
+    updateProgress();
     function route(){
         const hash=["#tasks","#notes","#sites"].includes(location.hash)?location.hash:"#home";
         document.querySelectorAll("main section").forEach(s=>s.hidden="#"+s.id!==hash);
@@ -810,7 +928,8 @@ if(document.querySelector("#library")){
                 document.title="PyStudio · "+link.textContent;
             } else link.removeAttribute("aria-current");
         }
-        window.scrollTo(0,0);
+        if(location.hash==="#atlas") document.querySelector(".atlas").scrollIntoView();
+        else window.scrollTo(0,0);
     }
     window.addEventListener("hashchange",route);
     route();

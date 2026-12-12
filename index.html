@@ -8,14 +8,14 @@
 <nav aria-label="Разделы"><a href="./#home">Начало</a><a href="./#tasks">Задания</a><a href="./#notes">Конспекты</a><a href="./#sites">Сайты</a><a href="playground.html">Песочница</a></nav></header><main><section id="home">
 <div class="intro">
   <div>
-    <small>ПРАКТИКУМ · PYSCRIPT</small>
+    <small>Интерактивный курс PyScript</small>
     <h1>Python<br><em>в браузере</em></h1>
     <p>PyScript запускает Python прямо на странице. Научись читать данные из формы, обрабатывать клики и менять содержимое сайта.</p>
     <a class="cta" href="playground.html?task=1">Начать практику →</a>
-    <a class="examples-link" href="#sites">Посмотреть сайты ↗</a>
+    <a class="examples-link" href="#atlas">К глобусу ↓</a>
   </div>
   <div class="lab">
-    <strong>Первый обработчик</strong><small>Python</small>
+    <strong>Первый обработчик</strong><small>main.py</small>
     <pre><code><span>from</span> pyscript <span>import</span> document, when
 
 <em>@when("click", "#hello")</em>
@@ -40,11 +40,11 @@ document.querySelector("#result").textContent = "Python готов к запус
     </script>
   </div>
 </div>
-<div class="metrics"><a href="#notes"><b>12</b> модулей PyScript</a><a href="#sites"><b>2</b> мини-проекта</a><a href="#tasks"><b>360</b> задач PyScript</a></div>
-<div class="atlas">
+<div class="journey"><div><strong>Мой прогресс</strong><span id="completed"></span></div><progress max="360" value="0" aria-label="Выполнено задач"></progress><a href="#tasks">Все задания →</a></div><div class="metrics"><a href="#notes"><b>12</b> модулей</a><a href="#sites"><b>2</b> мини-проекта</a><a href="#tasks"><b>360</b> задач</a></div>
+<div class="atlas" id="atlas">
 <canvas tabindex="0" aria-label="Глобус задач. Стрелки выбирают задание, плюс и минус меняют масштаб, Enter открывает редактор."></canvas>
 <div class="caption"><small>PYSCRIPT · 360 ЗАДАНИЙ</small><h2>Глобус задач</h2>
-<p>Вращай мышью или пальцем. Нажми на карточку для приближения. Для плавного масштаба удерживай Shift и крути колёсико.</p></div>
+<p>Выбери уровень или поверни сферу. Нажми на карточку, чтобы прочитать условие.</p></div>
 <div class="focus" hidden></div>
 <div class="dock"><button id="pause" aria-label="Вращение">Ⅱ</button><button id="minus" aria-label="Отдалить">−</button><button id="fit">Вся сфера</button><button id="plus" aria-label="Приблизить">+</button></div>
 </div></section>
