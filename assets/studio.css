@@ -230,3 +230,78 @@ script[type="py"] {display:none}
 #preview {min-width:0;background:white;color-scheme:light}
 #tasks aside {padding-bottom:100px}
 @media(max-width:850px){.workspace{grid-template-columns:1fr}.workspace textarea,#preview iframe{height:320px}}
+/* PyStudio: учебная страница и рабочее пространство */
+body,body:has(#home:not([hidden])),body:has(#tasks:not([hidden])) {
+    --line:#39483e;
+    --lime:#cafa90;
+    --tan:#f4c299;
+    background:#15221c;
+    color:#f5f6ef;
+    font:16px/1.55 "Segoe UI",sans-serif;
+}
+header {background:#111c17;padding:12px 5%;border-color:#34433a}
+.brand {letter-spacing:-.05em}
+.brand b {display:inline-grid;place-items:center;background:var(--lime);color:#18281c;border-radius:11px;width:34px;height:34px}
+nav a {color:#ced9cd;font-size:15px}
+nav a[aria-current],body:has(#tasks:not([hidden])) nav a[aria-current] {background:#384b37;color:#e3ffc0}
+button,.cta,nav a,.card,#exercises a {transition:background .16s,color .16s,border-color .16s}
+button:hover:not(:disabled),.cta:hover {filter:brightness(1.09)}
+button:focus-visible,a:focus-visible,input:focus-visible {outline:3px solid #f4c299;outline-offset:3px}
+#home {background:radial-gradient(ellipse at 75% 16%,#49342380,transparent 39%),#15221c}
+.intro {padding-block:clamp(42px,6vw,92px) 44px}
+.intro h1 {letter-spacing:-.065em;font-weight:750}
+.intro p {line-height:1.65;font-size:18px;max-width:460px}
+.intro .cta {border-radius:30px;padding:14px 24px}
+.lab {background:linear-gradient(140deg,#67432f,#3c2c22);border:1px solid #896147;box-shadow:0 20px 70px #080f0a55}
+.lab small {float:right;margin-top:6px;color:#ffddbd}
+.lab pre {background:#121d18;border:1px solid #ffffff14}
+.metrics {gap:16px;padding-bottom:48px}
+.metrics a {flex:1;padding:14px 4px;border-block:1px solid #fff2;color:#d0dfcf}
+.metrics b {letter-spacing:-.05em}
+aside,.card,article,details,#exercises,.catalog input {background:#202f27}
+#tasks aside {background:#18271f}
+#exercises a:hover,aside .active,aside button:hover {background:#334936;color:#dbffb4}
+#exercises a {padding-block:19px}
+#notes article a {background:#433024;color:#ffd9b6}
+#notes pre,#work pre {color:#daf2be;background:#111b16;font:14px/1.6 Consolas,monospace}
+#work {padding-block:12px 48px;max-width:1420px}
+#work .steps {font-size:14px;margin:15px 0 22px;color:#b9cbbd}
+.steps div {display:flex;gap:15px}
+.steps a:hover {color:var(--lime)}
+#work .reading {background:#23352b;border:1px solid #43604c;border-radius:18px}
+.reading summary {color:#d6ffad;font-weight:650;padding:16px 24px}
+.reading>div,.brief {display:grid;grid-template-columns:1.16fr 1fr;gap:32px;align-items:start}
+.reading>div {padding:0 24px 20px;align-items:center}
+#work .reading p,#work .reading pre {margin:0;min-width:0}
+#work .reading pre {white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;border-radius:12px}
+.brief {margin:30px 0}
+.brief>div {min-width:0}
+#work h1 {font-size:clamp(29px,3vw,42px);line-height:1.13}
+#work .brief details {background:transparent;border:none;margin:0}
+.brief summary {color:#ffcca0;padding:6px 0;font-weight:600}
+#work .brief details p {margin:6px 0;color:#ffddbf}
+.review {border:1px solid #6e503d;background:#392d24;padding:20px 22px;border-radius:18px}
+.review output {float:right;color:var(--lime);font-weight:600}
+.review label {display:flex;align-items:flex-start;gap:12px;margin-top:12px;font-size:15px;cursor:pointer;color:#f1e4d7}
+.review input {width:17px;height:17px;flex-shrink:0;margin:3px 0;accent-color:var(--lime)}
+.review label:has(:checked) {color:#c6dda6}
+.workbar,.versions {background:#26372e;border:1px solid #435447;padding:12px 16px}
+.workbar label {font-size:14px;accent-color:var(--lime)}
+.workbar [aria-pressed=false],#reset,.versions button {background:transparent;color:#dae6d9}
+.workbar [aria-pressed=true] {background:#425840;color:var(--lime)}
+.workspace {background:#435447;border-inline:1px solid #435447;gap:1px}
+.workspace textarea {background:#101a15;line-height:1.75;padding:24px;min-width:0}
+.versions {display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-radius:0 0 16px 16px;font-size:14px}
+.versions button {border:1px solid #617563;padding:8px 12px}
+.versions select {font:inherit;max-width:100%;background:#17251e}
+#history-status {color:#cafa90}
+@media(max-width:850px){
+    .reading>div,.brief {grid-template-columns:minmax(0,1fr);gap:16px}
+    .metrics {gap:6px;font-size:13px}
+    .steps {gap:8px}
+    #work .steps span {order:3;flex-basis:100%}
+    .workbar,.versions {padding:10px;gap:8px}
+    .workbar button,.versions button {font-size:14px;padding:8px}
+    .workspace textarea {padding:14px}
+    .versions select {order:3;width:100%}
+}

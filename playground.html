@@ -41,6 +41,12 @@
       <textarea aria-label="Python" spellcheck="false"></textarea>
       <div id="preview"></div>
     </div>
+    <div class="versions">
+      <button id="snapshot">＋ Сохранить версию</button>
+      <select id="history" aria-label="Последние восемь версий"></select>
+      <button id="restore">Восстановить</button>
+      <span id="history-status" role="status"></span>
+    </div>
     <div class="steps"><span id="message" role="status"></span><a id="legacy">Консоль Python и прежний черновик ↗</a></div>
     <p>PyScript подключён автоматически. Ctrl + Enter запускает код. При каждом запуске страница создаётся заново.</p>
   </main>

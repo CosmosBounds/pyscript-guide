@@ -136,7 +136,7 @@ for(const [moduleIndex,moduleInfo] of modules.entries()){
         const extra=extensions[moduleIndex][variant];
         for(const exercise of exercises.filter(item=>item.topic===moduleInfo.topic)){
             const id=tasks.length+1;
-            tasks.push({...exercise,id,project,status,color,moduleIndex,
+            tasks.push({...exercise,id,project,status,color,moduleIndex,extra,
                 url:"playground.html?task="+id,
                 name:exercise.title+" · "+project,
                 description:exercise.goal+" "+extra+" Проект «"+project+"», статус «"+status+"», цвет "+color+".",
@@ -151,6 +151,62 @@ function escapeMarkup(text){
 }
 function notes(task){
     return `<details><summary>${task.topic}</summary><p>${escapeMarkup(task.note)}</p><pre>${escapeMarkup(task.example)}</pre></details>`;
+}
+
+const practiceChecks = [
+    "После повторного запуска вывод появляется в нужном месте и в правильном порядке.",
+    "Изменились только выбранные узлы страницы.",
+    "Проверены повторный клик и пустое поле.",
+    "После смены состояния текст остаётся читаемым.",
+    "Проверены ввод с клавиатуры и исправление ошибки.",
+    "Действия работают и с элементами, созданными после загрузки.",
+    "Проверены пустой список и несколько записей.",
+    "Повторный запуск не ускоряет таймер и не дублирует действие.",
+    "Проверены успешная загрузка и ошибка запроса.",
+    "После перезапуска восстановлены нужные данные.",
+    "Повторная отрисовка не оставляет лишних следов.",
+    "Проверены пустой экран, обычный сценарий и повторное открытие."
+];
+
+function readChecks(id){
+    try {
+        const saved=JSON.parse(localStorage.getItem("pystudio.checks."+id));
+        if(Array.isArray(saved) && saved.length===3) return saved;
+    } catch {}
+    return [false,false,false];
+}
+
+function checkpointTools(root,key,fields,restore){
+    const select=root.querySelector("#history");
+    const back=root.querySelector("#restore");
+    const status=root.querySelector("#history-status");
+    let history=[];
+    try { history=JSON.parse(localStorage.getItem(key+".history")) || []; } catch {}
+    function render(){
+        select.replaceChildren(...history.map((entry,i)=>new Option(entry.label,i)));
+        if(!history.length) select.add(new Option("Нет версий",""));
+        select.disabled=back.disabled=!history.length;
+    }
+    function snapshot(label){
+        const code=fields.map(field=>field.value);
+        const stamp=new Date().toLocaleString("ru-RU",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",second:"2-digit"});
+        const updated=[{code,label:label+" · "+stamp},...history].slice(0,8);
+        try { localStorage.setItem(key+".history",JSON.stringify(updated)); }
+        catch { status.textContent="Не хватило места для версии."; return false; }
+        history=updated;
+        render();
+        return true;
+    }
+    root.querySelector("#snapshot").onclick=()=>{
+        if(snapshot("Версия")) status.textContent="Сохранено в этом браузере";
+    };
+    back.onclick=()=>{
+        const entry=history[select.value];
+        if(!entry || !snapshot("До возврата")) return;
+        restore(entry.code);
+        status.textContent="Версия восстановлена. Предыдущий код сохранён.";
+    };
+    render();
 }
 
 function workshop(){
@@ -174,7 +230,7 @@ function workshop(){
     const key="pystudio.web.v1."+(task?.id || "sandbox");
     const fields=[...root.querySelectorAll("textarea")];
     const message=root.querySelector("#message");
-    const starter=[
+    const previousStarter=[
         `<h2>${project}</h2>
 <label for="field">Название</label>
 <input id="field" value="${project}">
@@ -194,18 +250,84 @@ result = document.querySelector("#result")
 def handle(event):
     ${task ? "pass  # Добавь действие" : "result.textContent = field.value"}`
     ];
-    if(task && task.moduleIndex<2) starter[2]='from pyscript import document, display\n\n# Напиши код для запуска при загрузке\n';
-    if(task?.moduleIndex===10) starter[0]+='\n<canvas id="plot" width="300" height="180"></canvas>';
+    if(task && task.moduleIndex<2) previousStarter[2]='from pyscript import document, display\n\n# Напиши код для запуска при загрузке\n';
+    if(task?.moduleIndex===10) previousStarter[0]+='\n<canvas id="plot" width="300" height="180"></canvas>';
+    const analytics=task?.title==="Панель аналитики";
+    const intro=task && task.moduleIndex<2;
+    const starter=[
+        `<main>
+<header>
+  <small>${task ? "№ "+task.id+"  /  "+task.title : "Песочница PyScript"}</small>
+  <h2>${project}</h2>
+</header>
+<section>
+  <label for="field">${analytics?"Новое измерение":"Название проекта"}</label>
+  <div class="row">
+    <input id="field" ${analytics?'type="number" placeholder="Например, 24"':'value="'+project+'"'}>
+    <button id="go" ${intro?'hidden':''}>${analytics?"Добавить":"Показать"} →</button>
+  </div>
+  <small>Результат</small>
+  <output id="result" aria-live="polite">${intro?"Напиши код во вкладке Python и нажми «Запустить».":analytics?"Введи число и нажми «Добавить».":"Измени название и нажми «Показать»."}</output>${task?.moduleIndex===10?'\n  <canvas id="plot" width="300" height="180"></canvas>':''}
+</section>
+</main>`,
+        `:root { --ink: ${color}; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 5%; font: 16px/1.5 system-ui; color: #233832; background: #f5f6ef; }
+main { margin: auto; max-width: 540px; background: white; border-radius: 22px; overflow: hidden; box-shadow: 0 10px 32px #253c3012; }
+header, section { padding: clamp(16px,5vw,28px); }
+header { background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 130'%3E%3Ccircle cx='145' cy='38' r='21' fill='%23ffd595'/%3E%3Cpath fill='%23fff' opacity='.25' d='M0 130L90 30L132 87L175 53L200 84V130Z'/%3E%3Cpath fill='%23002423' opacity='.45' d='M48 130L119 72L141 90L200 42V130Z'/%3E%3C/svg%3E") right bottom / 43% auto no-repeat; color: white; }
+small, label { display: block; font-size: 13px; font-weight: 650; }
+header small { max-width: 66%; }
+h2 { margin: 6px 0; font-size: clamp(21px,6vw,32px); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 20px; }
+input, button { padding: 11px 14px; font: inherit; border-radius: 12px; }
+input { flex: 3 1 135px; min-width: 0; border: 1px solid #ccd8d4; color: inherit; }
+button { flex: 1; background: var(--ink); color: white; border: none; cursor: pointer; white-space: nowrap; }
+button:hover { filter: brightness(1.16); }
+button:active { transform: translateY(2px); }
+output { display: block; margin-top: 7px; padding: 14px; background: color-mix(in srgb,var(--ink) 7%,white); color: var(--ink); border-radius: 12px; }
+canvas { max-width: 100%; }
+.accent { border: 2px solid var(--ink); }`,
+        intro?previousStarter[2]:previousStarter[2].replace("pass  # Добавь действие",analytics?
+            'if not field.value:\n        result.textContent = "Сначала введи число"\n        return\n    result.textContent = f"Измерение: {field.value}"\n    # Теперь добавь хранение измерений и расчёт среднего':
+            'result.textContent = field.value  # Измени под задачу')
+    ];
     if(task){
         document.title=task.name+" · PyStudio";
         const prev=tasks[task.id-2],next=tasks[task.id];
+        const checks=readChecks(task.id);
+        const criteria=[task.goal,task.extra,practiceChecks[task.moduleIndex]];
         root.querySelector("#assignment").innerHTML=`
-            <small style="color:${colors[task.level]}">№ ${task.id} · ${levels[task.level]} · ${task.topic}</small>
-            <h1>${task.name}</h1><p>${escapeMarkup(task.description)}</p>
-            <details><summary>Подсказка</summary><p>${escapeMarkup(task.hint)}</p></details>
-            ${notes(task)}
-            <div class="steps">${prev?`<a href="${prev.url}">← № ${prev.id}</a>`:""}
-            <a href="./#tasks">Все задания</a>${next?`<a href="${next.url}">№ ${next.id} →</a>`:""}</div>`;
+            <div class="steps"><a href="./#tasks">← Все задания</a>
+                <span>Модуль ${task.moduleIndex+1} из 12 · ${task.topic}</span>
+                <div>${prev?`<a href="${prev.url}">← № ${prev.id}</a>`:""}
+                ${next?`<a href="${next.url}">№ ${next.id} →</a>`:""}</div>
+            </div>
+            <details open class="reading">
+                <summary>Конспект · ${task.topic}</summary>
+                <div><p>${escapeMarkup(task.note)}</p><pre>${escapeMarkup(task.example)}</pre></div>
+            </details>
+            <div class="brief">
+              <div><small style="color:${colors[task.level]}">№ ${task.id} · ${levels[task.level]}</small>
+                <h1>${task.name}</h1><p>${escapeMarkup(task.description)}</p>
+                <details><summary>Подсказка</summary><p>${escapeMarkup(task.hint)}</p></details>
+              </div>
+              <div class="review"><strong>Самопроверка</strong><output id="score"></output>
+                ${criteria.map((text,i)=>`<label><input type="checkbox" ${checks[i]?"checked":""}>${escapeMarkup(text)}</label>`).join("")}
+              </div>
+            </div>`;
+        function score(){
+            const n=checks.filter(Boolean).length;
+            root.querySelector("#score").textContent=n===3?"✓ Выполнено":n+" / 3";
+        }
+        root.querySelectorAll(".review input").forEach((box,i)=>{
+            box.onchange=()=>{
+                checks[i]=box.checked;
+                save("pystudio.checks."+task.id,checks);
+                score();
+            };
+        });
+        score();
     }
     const legacy=root.querySelector("#legacy");
     legacy.href="playground.html?console="+(task?.id||"");
@@ -219,7 +341,8 @@ def handle(event):
     function fill(values){
         fields.forEach((field,i)=>field.value=values[i]);
     }
-    fill(load(key,starter));
+    const draft=load(key,starter);
+    fill(draft.every((value,i)=>value===previousStarter[i])?starter:draft);
     const tabs=[...root.querySelectorAll("[data-tab]")];
     function choose(index){
         fields.forEach((field,i)=>{
@@ -297,6 +420,11 @@ window.parent.postMessage('{"ready":true}', "*")`;
         clearTimeout(timer);
         if(event.target.checked) run();
     };
+    checkpointTools(root,key,fields,values=>{
+        fill(values);
+        save(key,values);
+        run();
+    });
     root.querySelector("#launch").onclick=run;
     root.querySelector("#reset").onclick=()=>{
         if(!confirm("Заменить текущий код стартовым шаблоном?")) return;
@@ -318,9 +446,10 @@ function catalog() {
         const results = tasks.filter(task =>
             (level < 0 || task.level === level) && (!topic || topic === task.topic) &&
             (!query || String(task.id) === query || (task.name+" "+task.topic).toLowerCase().includes(query)));
-        document.querySelector("#count").textContent = "Найдено заданий: " + results.length;
+        const done=new Set(tasks.filter(t=>readChecks(t.id).every(Boolean)).map(t=>t.id));
+        document.querySelector("#count").textContent = "Найдено заданий: " + results.length + " · Выполнено " + done.size + " из 360";
         document.querySelector("#exercises").innerHTML = results.map(task =>
-            `<a href="${task.url}"><span>№ ${task.id}</span><b>${task.name}</b>
+            `<a href="${task.url}"><span>№ ${task.id}</span><b>${done.has(task.id)?"✓ ":""}${task.name}</b>
             <span style="color:${colors[task.level]}">● ${levels[task.level]}</span></a>`).join("");
     }
     function filters(id, options, apply) {
@@ -342,6 +471,7 @@ function catalog() {
     const topics = ["Все темы",...new Set(tasks.map(task=>task.topic))];
     filters("topics",topics,index => topic=index ? topics[index] : "");
     search.oninput = render;
+    window.addEventListener("pageshow",render);
     render();
     const library = document.querySelector("#library");
     for (const topic of topics.slice(1)) {
