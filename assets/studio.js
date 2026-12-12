@@ -263,10 +263,10 @@ function globe(canvas) {
         let offset = 0;
         rows.forEach((count,row)=>{
             const lat = (row-7.5)*.167;
-            const spacing = Math.min(1.91/count,.194/cos(lat));
+            const spacing = 2*PI/(3*count);
             for(let col=0;col<count;col++){
                 const lon = index*2*PI/3+(col-(count-1)/2)*spacing;
-                points.push({task:group[offset++],lat,lon});
+                points.push({task:group[offset++],lat,lon,width:spacing*cos(lat)*.94});
             }
         });
     });
@@ -404,7 +404,7 @@ function globe(canvas) {
             const angle=p.lon+yaw;
             ctx.transform(cos(angle), sin(angle)*sin(pitch),
                 -sin(p.lat)*sin(angle), cos(p.lat)*cos(pitch)+sin(p.lat)*cos(angle)*sin(pitch), 0, 0);
-            ctx.scale(size/100,size/100);
+            ctx.scale(radius*p.width/100,size/100);
             ctx.globalAlpha=Math.min(1,(p.z-.055)*7)*(.22+.78*p.z*p.z);
             ctx.drawImage(sprite(p),-50,-37,100,74);
             if(p===selected){
