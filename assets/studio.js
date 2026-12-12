@@ -253,22 +253,42 @@ function globe(canvas) {
     const panel = document.querySelector(".focus");
     const caption = document.querySelector(".caption");
     const pause = document.querySelector("#pause");
-    // Latitude bands get a share of the cards proportional to their surface area.
     const points = [];
     const {sin,cos,PI} = Math;
-    let total = 0;
-    for (let band=0; band<18; band++) {
-        const lat = PI*((band+.5)/18-.5);
-        const end = Math.round(tasks.length/2*(1-cos(PI*(band+1)/18)));
-        const count = end-total;
-        for (let j=0;j<count;j++) {
-            const task = tasks[(points.length*137)%tasks.length];
-            points.push({task,lat,lon:2*PI*(j+band*.37)/count});
-        }
-        total=end;
-    }
-    let yaw=0, pitch=0, zoom=1, radius=1;
-    let playing = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Each level occupies a continuous sector, with narrower rows near the poles.
+    const half = [3,5,7,8,9,9,9,10];
+    const rows = [...half,...half.slice().reverse()];
+    levels.forEach((level,index)=>{
+        const group = tasks.filter(task=>task.level===index);
+        let offset = 0;
+        rows.forEach((count,row)=>{
+            const lat = (row-7.5)*.167;
+            const spacing = Math.min(1.91/count,.194/cos(lat));
+            for(let col=0;col<count;col++){
+                const lon = index*2*PI/3+(col-(count-1)/2)*spacing;
+                points.push({task:group[offset++],lat,lon});
+            }
+        });
+    });
+    let yaw=.56, pitch=0, zoom=1, radius=1;
+    const target = {yaw,pitch,zoom};
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let playing = !reduced;
+    const groups = document.createElement("div");
+    groups.className="group-picker";
+    levels.forEach((label,index)=>{
+        const button=document.createElement("button");
+        button.style.color=colors[index];
+        button.textContent=label+" · 120";
+        button.onclick=()=>{
+            motion(false);
+            turnTo(-index*2*PI/3);
+            target.pitch=0;
+            target.zoom=1;
+        };
+        groups.append(button);
+    });
+    canvas.after(groups);
     let visible=[], selected=null;
     const pointers = new Map();
     const clamp = (x,min,max)=>Math.max(min,Math.min(x,max));
@@ -282,6 +302,64 @@ function globe(canvas) {
         panel.innerHTML = `<small style="color:${colors[t.level]}">● ${levels[t.level]} · № ${t.id}</small>
             <h3>${t.name}</h3><p>${t.description}</p><a class="cta" href="${t.url}">Решить ↗</a>`;
     }
+    // Cache the illustrations so camera movement only transforms bitmaps.
+    function sprite(p){
+        if(p.image) return p.image;
+        const t=p.task;
+        const hue=[153,35,350][t.level];
+        const image=document.createElement("canvas");
+        image.width=200;
+        image.height=148;
+        const ctx=image.getContext("2d");
+        ctx.setTransform(2,0,0,2,100,74);
+        ctx.beginPath();
+        ctx.roundRect(-50,-37,100,74,8);
+        ctx.clip();
+        const gradient=ctx.createLinearGradient(-40,-35,38,38);
+        gradient.addColorStop(0,`hsl(${hue} 52% 21%)`);
+        gradient.addColorStop(1,`hsl(${hue+20} 58% 9%)`);
+        ctx.fillStyle=gradient;
+        ctx.fillRect(-50,-37,100,74);
+        ctx.strokeStyle=colors[t.level];
+        ctx.lineWidth=1;
+        ctx.stroke();
+        ctx.save();
+        ctx.translate(27,11);
+        ctx.rotate(t.id);
+        ctx.globalAlpha*=.46;
+        for(let k=0;k<8;k++){
+            ctx.rotate(.17+t.id%9*.06);
+            ctx.beginPath();
+            const span = 12+t.id%19;
+            switch(t.id%5){
+                case 0:
+                    ctx.roundRect(-span,-span,2*span,2*span,3);
+                    break;
+                case 1:
+                    ctx.arc(10+k,0,span*.6,0,2*PI);
+                    break;
+                case 2:
+                    ctx.moveTo(-span,15);
+                    ctx.lineTo(0,-span);
+                    ctx.lineTo(span,15);
+                    ctx.closePath();
+                    break;
+                case 3:
+                    ctx.moveTo(-35,k*3);
+                    ctx.bezierCurveTo(-10,-50,20,45,38,-7);
+                    break;
+                default:
+                    ctx.ellipse(6,0,span,5+k,0,0,2*PI);
+            }
+            ctx.stroke();
+        }
+        ctx.restore();
+        ctx.fillStyle=colors[t.level];
+        ctx.font="bold 21px monospace";
+        ctx.fillText("№"+t.id,-42,-10);
+        p.image=image;
+        return image;
+    }
     function draw() {
         if (!canvas.clientWidth) return;
         const width=canvas.clientWidth, height=canvas.clientHeight;
@@ -294,7 +372,7 @@ function globe(canvas) {
         ctx.clearRect(0,0,width,height);
         const narrow=width<780;
         const cx = width * (narrow ? .5 : .59);
-        const cy = height * (narrow ? (zoom > 1.3 ? .32 : .49) : .47);
+        const cy = height * (narrow ? (.49-.17*clamp((zoom-1)/.9,0,1)) : .47);
         radius=Math.min(width * (narrow ? .46 : .39),height*.43)*zoom;
         visible=[];
         for (const p of points) {
@@ -312,64 +390,30 @@ function globe(canvas) {
             visible.push(p);
         }
         visible.sort((a,b)=>a.z-b.z);
-        if(zoom>1.3) select(visible.at(-1));
+        if(zoom<=1.3) select(null);
+        else if(!pointers.size && Math.abs(target.yaw-yaw)+Math.abs(target.pitch-pitch)<.025) {
+            select(visible.at(-1));
+        }
         for(const p of visible){
             const t=p.task;
-            const size=radius*.179;
-            const hue=[153,35,350][t.level];
+            const size=radius*.172;
+
             ctx.save();
             ctx.translate(p.x,p.y);
-            const angle=Math.atan2(p.y-cy,p.x-cx);
-            ctx.rotate(angle);
-            ctx.scale(p.z,1);
-            ctx.rotate(-angle);
+            // Project the local east and south axes to keep adjacent tiles aligned.
+            const angle=p.lon+yaw;
+            ctx.transform(cos(angle), sin(angle)*sin(pitch),
+                -sin(p.lat)*sin(angle), cos(p.lat)*cos(pitch)+sin(p.lat)*cos(angle)*sin(pitch), 0, 0);
             ctx.scale(size/100,size/100);
-            ctx.globalAlpha=.12+.88*p.z*p.z;
-            ctx.beginPath();
-            ctx.roundRect(-50,-37,100,74,8);
-            ctx.clip();
-            const gradient=ctx.createLinearGradient(-40,-35,38,38);
-            gradient.addColorStop(0,`hsl(${hue} 52% 21%)`);
-            gradient.addColorStop(1,`hsl(${hue+20} 58% 9%)`);
-            ctx.fillStyle=gradient;
-            ctx.fillRect(-50,-37,100,74);
-            ctx.strokeStyle=colors[t.level];
-            ctx.lineWidth=p===selected?6:1;
-            ctx.stroke();
-            ctx.save();
-            ctx.translate(27,11);
-            ctx.rotate(t.id);
-            ctx.globalAlpha*=.46;
-            for(let k=0;k<8;k++){
-                ctx.rotate(.17+t.id%9*.06);
+            ctx.globalAlpha=Math.min(1,(p.z-.055)*7)*(.22+.78*p.z*p.z);
+            ctx.drawImage(sprite(p),-50,-37,100,74);
+            if(p===selected){
+                ctx.strokeStyle=colors[t.level];
+                ctx.lineWidth=3;
                 ctx.beginPath();
-                const span = 12+t.id%19;
-                switch(t.id%5){
-                    case 0:
-                        ctx.roundRect(-span,-span,2*span,2*span,3);
-                        break;
-                    case 1:
-                        ctx.arc(10+k,0,span*.6,0,2*PI);
-                        break;
-                    case 2:
-                        ctx.moveTo(-span,15);
-                        ctx.lineTo(0,-span);
-                        ctx.lineTo(span,15);
-                        ctx.closePath();
-                        break;
-                    case 3:
-                        ctx.moveTo(-35,k*3);
-                        ctx.bezierCurveTo(-10,-50,20,45,38,-7);
-                        break;
-                    default:
-                        ctx.ellipse(6,0,span,5+k,0,0,2*PI);
-                }
+                ctx.roundRect(-50,-37,100,74,8);
                 ctx.stroke();
             }
-            ctx.restore();
-            ctx.fillStyle=colors[t.level];
-            ctx.font="bold 21px monospace";
-            ctx.fillText("№"+t.id,-42,-10);
             if(zoom>1.3){
                 ctx.fillStyle="#fff";
                 ctx.font="bold 11px Segoe UI";
@@ -384,19 +428,20 @@ function globe(canvas) {
         pause.textContent=on?"Ⅱ":"▶";
         pause.setAttribute("aria-label",on?"Приостановить вращение":"Вращать");
     }
+    function turnTo(angle) {
+        const delta=angle-yaw;
+        target.yaw=yaw+Math.atan2(sin(delta),cos(delta));
+    }
     function focusPoint(p) {
         if(!p) return;
-        yaw=-p.lon;
-        pitch=p.lat;
-        zoom=Math.max(2.4,zoom);
+        turnTo(-p.lon);
+        target.pitch=p.lat;
+        target.zoom=Math.max(2.4,target.zoom);
         motion(false);
-        draw();
     }
     function resize(value) {
-        zoom=clamp(value,1,6);
-        if(zoom<=1.3) select(null);
+        target.zoom=clamp(value,1,6);
         motion(false);
-        draw();
     }
     function nearest(event) {
         const rect=canvas.getBoundingClientRect();
@@ -405,8 +450,15 @@ function globe(canvas) {
     }
     canvas.onwheel=event=>{
         event.preventDefault();
-        if(event.deltaY<0 && zoom<=1.3) focusPoint(nearest(event));
-        else resize(zoom*Math.exp(-clamp(event.deltaY,-150,150)*.003));
+        const delta=event.deltaY*(event.deltaMode===1?16:1);
+        if(delta<0 && target.zoom===1){
+            const point=nearest(event);
+            if(point){
+                turnTo(-point.lon);
+                target.pitch=point.lat;
+            }
+        }
+        resize(target.zoom*Math.exp(-clamp(delta,-150,150)*.0016));
     };
     let moved=false;
     const spread=()=>{
@@ -427,22 +479,22 @@ function globe(canvas) {
         moved=true;
         const old=pointers.size===2?spread():0;
         pointers.set(e.pointerId,e);
-        if(old) resize(zoom*spread()/old);
+        if(old) resize(target.zoom*spread()/old);
         else {
-            yaw+=dx/radius;
-            pitch=clamp(pitch-dy/radius,-PI/2,PI/2);
-            draw();
+            target.yaw+=dx/radius;
+            target.pitch=clamp(target.pitch-dy/radius,-1.26,1.26);
         }
     };
     canvas.onpointerup=e=>{
         pointers.delete(e.pointerId);
         if(!moved) focusPoint(nearest(e));
+        else draw();
     };
     canvas.onpointercancel=e=>pointers.delete(e.pointerId);
     pause.onclick=()=>motion(!playing);
-    document.querySelector("#fit").onclick=()=>resize(1);
-    document.querySelector("#plus").onclick=()=>resize(zoom*1.5);
-    document.querySelector("#minus").onclick=()=>resize(zoom/1.5);
+    document.querySelector("#fit").onclick=()=>{ target.pitch=0; resize(1); };
+    document.querySelector("#plus").onclick=()=>resize(target.zoom*1.5);
+    document.querySelector("#minus").onclick=()=>resize(target.zoom/1.5);
     canvas.onkeydown=e=>{
         if(e.key.startsWith("Arrow")){
             e.preventDefault();
@@ -450,16 +502,24 @@ function globe(canvas) {
             const id = selected ? (selected.task.id-1+direction+tasks.length)%tasks.length+1 : (direction>0 ? 1 : tasks.length);
             focusPoint(points.find(p=>p.task.id===id));
         } else if(e.key==="Enter" && selected) location.href=selected.task.url;
-        else if(e.key==="+") resize(zoom*1.5);
-        else if(e.key==="-") resize(zoom/1.5);
+        else if(e.key==="+") resize(target.zoom*1.5);
+        else if(e.key==="-") resize(target.zoom/1.5);
         else if(e.key==="Escape") resize(1);
     };
     let lastTime=0;
     function frame(time){
-        if(playing && canvas.clientWidth && time-lastTime>32){
-            yaw+=Math.min(60,time-lastTime)*.00007;
-            lastTime=time;
-            draw();
+        const dt=Math.min(48,time-lastTime);
+        lastTime=time;
+        if(canvas.clientWidth){
+            if(playing) target.yaw+=dt*.000045;
+            const smoothing=reduced?1:1-Math.exp(-dt/(pointers.size?38:115));
+            const delta=Math.abs(target.yaw-yaw)+Math.abs(target.pitch-pitch)+Math.abs(target.zoom-zoom);
+            if(delta>.00005){
+                yaw+=(target.yaw-yaw)*smoothing;
+                pitch+=(target.pitch-pitch)*smoothing;
+                zoom+=(target.zoom-zoom)*smoothing;
+                draw();
+            }
         }
         requestAnimationFrame(frame);
     }

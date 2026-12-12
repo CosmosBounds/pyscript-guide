@@ -95,7 +95,7 @@ button:disabled {opacity:.55;cursor:default}
 }
 
 
-body:has(#home:not([hidden])) {background:#0d0e12}
+body:has(#home:not([hidden])) {background:#151914}
 body:has(#home:not([hidden])) main, body:has(#tasks:not([hidden])) main {max-width:none;padding:0}
 header {max-width:none;padding-inline:4%;min-height:72px}
 #home,#tasks {padding:0}
@@ -105,36 +105,36 @@ canvas:active {cursor:grabbing}
 .caption,.focus {position:absolute;left:4%;top:40%;transform:translateY(-50%);width:24%;pointer-events:none}
 .caption h1 {font-size:clamp(38px,5vw,82px);letter-spacing:-.06em}
 .caption p,.focus p {font-size:16px;line-height:1.55}
-.focus {padding:22px;border:1px solid #ffffff24;background:#14181bea;border-radius:20px;box-shadow:0 12px 55px #0006;pointer-events:auto;max-height:75%;overflow:auto;width:clamp(260px,28%,400px)}
+.focus {padding:22px;border:1px solid #ffffff24;background:#1b211aef;border-radius:20px;box-shadow:0 12px 55px #0006;pointer-events:auto;max-height:75%;overflow:auto;width:clamp(260px,28%,400px)}
 .focus h3 {font-size:27px;margin:12px 0}
 .focus .cta {margin:0;padding:9px 16px}
-.dock {display:flex;position:absolute;bottom:15px;left:50%;transform:translateX(-50%);background:#212226ed;border:1px solid #ffffff26;padding:5px;border-radius:30px;white-space:nowrap;gap:4px}
-.dock button {background:#323338;color:white;border-radius:24px;padding:8px 15px}
+.dock {display:flex;position:absolute;bottom:15px;left:50%;transform:translateX(-50%);background:#35281fed;border:1px solid #ffffff26;padding:5px;border-radius:30px;white-space:nowrap;gap:4px}
+.dock button {background:#493225;color:white;border-radius:24px;padding:8px 15px}
 .dock button:hover {background:#70472e}
-body.lesson,body:has(#tasks:not([hidden])) {background:#0b1120;color:#e8eefc;--line:#283348;--lime:#74d7e5;--tan:#85dce9;--editor:#0d1626;font-size:16px}
-:is(.lesson,body:has(#tasks:not([hidden]))) nav a[aria-current] {background:#20384b}
+body.lesson,body:has(#tasks:not([hidden])) {background:#151914;color:#f4f4e9;--line:#494235;--lime:#d2f697;--tan:#efba86;--editor:#19221b;font-size:16px}
+:is(.lesson,body:has(#tasks:not([hidden]))) nav a[aria-current] {background:#694834}
 #tasks {display:grid;grid-template-columns:270px 1fr}
-aside {background:#131c2d;border-right:1px solid var(--line);padding:24px 16px;overflow:auto;position:sticky;top:0;height:100dvh}
+aside {background:#25241d;border-right:1px solid var(--line);padding:24px 16px;overflow:auto;position:sticky;top:0;height:100dvh}
 aside h3 {margin:16px 0 25px}
-aside h4 {color:#9eafcd;text-transform:uppercase;letter-spacing:1px;font-size:12px}
-aside button,aside a {display:block;width:100%;text-align:left;background:transparent;color:#dae4f6;padding:10px;font-size:14px;border-radius:8px}
-aside .active,aside a:hover,aside button:hover,#exercises a:hover {background:#1e394b;color:#81e5ef}
+aside h4 {color:#efba86;text-transform:uppercase;letter-spacing:1px;font-size:12px}
+aside button,aside a {display:block;width:100%;text-align:left;background:transparent;color:#f4f4e9;padding:10px;font-size:14px;border-radius:8px}
+aside .active,aside a:hover,aside button:hover,#exercises a:hover {background:#493225;color:#d2f697}
 .catalog {width:100%;max-width:1120px;padding:36px 5%;min-width:0}
 .catalog h2 {font-size:38px;margin:12px 0 22px}
-.catalog input {border:1px solid var(--line);border-radius:12px;width:100%;padding:14px 18px;font:inherit;background:#131c2d;color:white}
-#exercises {background:#131c2d;border-radius:15px;overflow:hidden;border:1px solid var(--line)}
+.catalog input {border:1px solid var(--line);border-radius:12px;width:100%;padding:14px 18px;font:inherit;background:#25241d;color:white}
+#exercises {background:#25241d;border-radius:15px;overflow:hidden;border:1px solid var(--line)}
 #exercises a {display:grid;grid-template-columns:75px 1fr 115px;padding:16px;align-items:center;border-bottom:1px solid var(--line)}
-#exercises span {color:#9cacc6;font-size:14px}
+#exercises span {color:#bfc8bc;font-size:14px}
 
 .lesson main {margin-left:260px;padding:32px 4%}
 .lesson h1 {font-size:30px;margin:12px 0}
-.lesson p {color:#d9e3f5;max-width:820px}
-.lesson :is(details,.editor,.editor-toolbar,.trace) {background:#131c2d}
-.lesson .step,.lesson .reset-button {background:#25354d;color:white}
-.lesson table {border-collapse:collapse;width:100%;background:#131c2d}
+.lesson p {color:#dce5d2;max-width:820px}
+.lesson :is(details,.editor,.editor-toolbar,.trace) {background:#25241d}
+.lesson .step,.lesson .reset-button {background:#694834;color:white}
+.lesson table {border-collapse:collapse;width:100%;background:#25241d}
 .lesson th,.lesson td {border:1px solid var(--line);text-align:left;padding:10px;white-space:pre-wrap;overflow-wrap:anywhere}
-.lesson th {color:#a7bad7;font-size:13px}
-.lesson td {font:15px var(--mono);background:#1d3447}
+.lesson th {color:#efba86;font-size:13px}
+.lesson td {font:15px var(--mono);background:#30392b}
 @media(max-width:850px){
  .lesson aside {display:none}
  .lesson main {margin:0}
@@ -166,4 +166,16 @@ aside .active,aside a:hover,aside button:hover,#exercises a:hover {background:#1
 @media(max-width:779px){
  .atlas canvas {width:100%}
  .caption {pointer-events:auto;touch-action:pan-y}
+}
+.group-picker {position:absolute;left:4%;bottom:18%;display:grid;gap:6px}
+.group-picker button {background:#232820;border:1px solid var(--line);font-size:14px;text-align:left;padding:8px 14px}
+.group-picker button:hover {background:#493225}
+.atlas:has(.focus:not([hidden])) .group-picker {display:none}
+@media(max-width:779px){
+ .group-picker {left:50%;transform:translateX(-50%);bottom:80px;display:flex;white-space:nowrap;gap:4px}
+ .group-picker button {padding:7px 5px;font-size:clamp(11px,3vw,14px)}
+}
+@media(min-width:780px) and (max-height:760px){
+ .group-picker {bottom:6%}
+ .caption h1 {font-size:46px}
 }
