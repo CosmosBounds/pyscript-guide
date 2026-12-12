@@ -379,3 +379,24 @@ nav a:last-child {color:#ffd2a7;box-shadow:inset 0 0 0 1px #e6aa754a}
 #work .coach {padding:12px 0;color:#d5f7bc;flex-wrap:wrap}
 #nextZero {padding:8px 14px;background:#cafa90;color:#12241b;border-radius:18px;font-weight:bold}
 @media(max-width:780px){.zero,.zeroPath>div{grid-template-columns:1fr}.zero>div{padding:14px}}
+.walk {margin:14px 0;display:grid;gap:8px;min-width:0}
+.walk details {background:#16291f;border:1px solid #385440;border-radius:16px;padding:14px 18px;min-width:0}
+.walk summary {cursor:pointer;font-weight:650;color:#e3ffc7}
+.walkTabs {display:flex;gap:8px;margin:12px 0}
+.walkTabs button,#allZero {padding:7px 16px;border-radius:20px;background:#374b40;color:#efffea}
+.walkTabs button[aria-pressed=true],#allZero {background:#cdf698;color:#15271d}
+.walk .lines {max-height:300px;overflow:auto;scrollbar-color:#658469 #16291f}
+.explain {display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1.35fr);gap:18px;border-top:1px solid #ffffff15;padding:12px 0;align-items:start}
+.walk code {color:#ffd4a6;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.55 Consolas,monospace}
+.explain code b {color:#a7cbb0;display:inline-block;width:30px}
+.explain span,.walk li {color:#e2eee3;font-size:16px;line-height:1.55}
+.walk li {margin:12px 0}
+.walk pre {max-height:330px;overflow:auto;font-size:14px}
+.downloadZero {display:inline-block;padding:10px 18px;border-radius:22px;background:#ffdaaf;color:#302419}
+.zeroPath.compact>div>a:nth-child(n+5),.zeroPath:not(.compact) #allZero {display:none}
+#allZero {margin-bottom:14px}
+@media(max-width:780px){.explain{grid-template-columns:1fr;gap:6px}.walk details{padding:12px}.walk ol{padding-left:20px}}
+@media(max-width:850px){
+ #tasks #levels {display:flex;flex-wrap:wrap;gap:6px;overflow:visible}
+ #tasks #levels button {width:auto;flex:1 0 auto;margin:0;padding:8px 10px;text-align:center;font-size:14px}
+}

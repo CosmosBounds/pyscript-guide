@@ -256,6 +256,163 @@ const zeroLessons = [
     ["Меняем оформление","Открой CSS. Правило .night задаёт тёмный фон. Из PyScript можно включить его через classList.add. Имя класса передаётся без точки.","Во вкладке Python замени remove на add.","После запуска нажми «Ночной режим». Блок результата станет тёмным.","remove","add",'from pyscript import document, when\n\n@when("click", "#go")\ndef night(event):\n    box = document.querySelector("#result")\n    box.classList.remove("night")',"night"],
     ["Собираем мини-приложение","Соедини поле, кнопку и результат. Важно считывать value внутри обработчика, чтобы при каждом нажатии получать новое имя. В строке с буквой f выражение в фигурных скобках заменяется его значением.","Вместо фиксированной строки «Гость» подставь field.value без кавычек.","Запусти код, введи «Мира» и нажми «Поздороваться». Должно получиться «Привет, Мира!».",'"Гость"',"field.value",'from pyscript import document, when\n\nfield = document.querySelector("#field")\nbox = document.querySelector("#result")\n\n@when("click", "#go")\ndef greet(event):\n    name = "Гость"\n    box.textContent = f"Привет, {name}!"',"Привет, Мира!"]
 ];
+const practiceZero=[
+["Очистка поля","Кнопка может изменить значение самого поля. Сначала сохрани введённый текст в результате, затем очисти поле.","Полёт","Отправить","field.value = name",'field.value = ""',"Нажми «Отправить». Слово «Полёт» останется в результате, а поле опустеет.","Полёт",
+['name = field.value','Считываем слово до очистки. В name останется копия строки, даже когда поле станет пустым.'],
+['box.textContent = name','Переносим сохранённую копию в блок результата.'],
+['field.value = ""','Записываем пустую строку в поле. Если вместо неё снова записать name, очистки не произойдёт.']],
+["Счётчик символов","Обработчик input видит текст после каждого изменения, в том числе после удаления.","","", "len(text) + 1","len(text)","Введи «Луна». Счётчик должен пройти от 1 до 4.","4",
+['text = event.target.value','Получаем актуальное содержимое поля из события, включая только что введённую букву.'],
+['box.textContent = str(len(text))','len считает символы, а str превращает число в текст для страницы. Лишняя единица завысит результат.']],
+["Пустой ввод","Пробелы могут выглядеть как пустая строка. Обработай их до вывода имени.","   ","Проверить","field.value","field.value.strip()","Оставь только пробелы и нажми «Проверить». Затем попробуй настоящее имя.","Введите имя",
+['name = field.value.strip()','Убираем пробелы по краям. Строка из одних пробелов становится пустой.'],
+['box.textContent = name or "Введите имя"','Если имени нет, выводим просьбу заполнить поле. В остальных случаях показываем имя.']],
+["Число из формы","Даже поле с цифрами возвращает строку. Перед расчётом переведи её в число.","12","Удвоить","field.value * 2","int(field.value) * 2","Нажми «Удвоить» с числом 12. Вместо 1212 получишь 24.","24",
+['if not field.value.isdecimal():','Проверяем, что в поле есть только десятичные цифры. Это защищает int от пустого ввода.'],
+['    box.textContent = "Введите целое число"','Внутри условия объясняем, почему расчёт невозможен.'],
+['    return','Выходим из обработчика, чтобы не пытаться преобразовать неверный ввод.'],
+['box.textContent = str(int(field.value) * 2)','int превращает «12» в число, затем удваиваем его и возвращаем на страницу строку «24».']],
+["Клавиша Enter","Событие keydown сообщает, какую клавишу нажал пользователь. Проверка key отделяет Enter от обычного ввода.","Пуск","","Escape","Enter","Поставь курсор в поле с текстом «Пуск» и нажми Enter.","Пуск",
+['if event.key == "Enter":','Сравниваем имя нажатой клавиши со строкой Enter. Для других клавиш тело условия пропускается.'],
+['    box.textContent = field.value','Копируем текст только при совпадении. Второй отступ показывает, что эта строка внутри if.']],
+["Выбор из списка","У пункта списка есть видимое название и значение для программы. Событие change сообщает о выборе.",null,"","selectedIndex","value","Выбери «Венера» в списке. Должно появиться VENUS вместо номера пункта.","VENUS",
+['box.textContent = event.target.value','Читаем атрибут value выбранного пункта. selectedIndex вернул бы его порядковый номер с нуля.']],
+["Флажок","Состояние флажка хранится в checked. Его value может оставаться одинаковым и до клика, и после.",null,"","event.target.value","event.target.checked","Поставь галочку, затем убери её. Появится «Выключено».","Выключено",
+['enabled = event.target.checked','Получаем логическое состояние флажка после переключения.'],
+['box.textContent = "Включено" if enabled else "Выключено"','Преобразуем состояние в понятную подпись вместо True или False.']],
+["Ползунок","input срабатывает прямо во время перемещения ползунка. Считываем значение с каждого шага.",null,"",'"change"','"input"',"Передвинь ползунок до 80. Можно нажать End. Появится «80%».","80%",
+['box.textContent = event.target.value + "%"','К строке со значением ползунка дописываем знак процента. Пересчёт не требуется.']],
+["Одна кнопка, два режима","toggle добавляет класс, если его нет, и снимает при следующем вызове.",null,"Сменить режим",'.add(','.toggle(',"Нажми дважды. Сначала блок потемнеет, затем снова станет светлым.","День",
+['dark = box.classList.toggle("night")','Переключаем CSS-класс и запоминаем, остался ли он на элементе. add только добавлял бы класс.'],
+['box.textContent = "Ночь" if dark else "День"','Синхронизируем подпись с новым состоянием, которое вернул toggle.']],
+["Данные на кнопке","В HTML можно хранить небольшие значения в атрибутах data-*. Их читает свойство dataset.",null,"Открыть маршрут","currentTarget.textContent","currentTarget.dataset.route","Нажми на кнопку. В результате появится «Север», а не надпись кнопки.","Север",
+['box.textContent = event.currentTarget.dataset.route','currentTarget — кнопка с обработчиком. dataset.route читает её data-route, даже если нажали на вложенную иконку.']],
+["Счётчик нажатий","Храни число между событиями в тексте элемента. Новый запуск редактора создаёт страницу заново.",null,"Ещё один","+ 2","+ 1","Трижды нажми кнопку. Результат должен вырасти от 0 до 3.","3",
+['count = int(box.textContent)','Берём число, оставшееся после прошлого клика. При первом запуске в HTML уже есть 0.'],
+['box.textContent = str(count + 1)','Записываем следующее число. При повторном клике обработчик прочитает его обратно.']],
+["Создаём элемент","document.createElement создаёт элемент в памяти. Он станет видимым после присоединения к странице.","Комета","Создать",'createElement("span")','createElement("strong")',"Нажми «Создать». В зелёном блоке появится выделенное жирным слово «Комета».","Комета",
+['item = document.createElement("strong")','Создаём элемент смыслового выделения. Браузер обычно показывает strong жирным шрифтом.'],
+['item.textContent = field.value','Помещаем содержимое поля внутрь нового элемента как обычный текст.'],
+['box.replaceChildren(item)','Вставляем элемент вместо предыдущего содержимого, чтобы повторный клик не создавал копий.']],
+["Список наблюдений","appendChild добавляет ещё одну строку, сохраняя прежние записи.","Луна","Записать","replaceChildren","appendChild","Нажми «Записать», замени «Луна» на «Марс» и нажми ещё раз. В списке останутся оба объекта.","ЛунаМарс",
+['item = document.createElement("li")','Для каждого нажатия создаём новый пункт списка li.'],
+['item.textContent = field.value','Копируем название из поля в новый пункт. Следующий ввод его уже не изменит.'],
+['box.appendChild(item)','Помещаем пункт в конец списка ul. replaceChildren удалил бы все предыдущие записи.']],
+["Удаление последней записи","Сначала найдём последний дочерний элемент. Если список пуст, удалять нечего.",null,"Убрать последний","firstElementChild","lastElementChild","Нажми один раз. Из пары «Земля», «Марс» должна остаться «Земля».","Земля",
+['item = box.lastElementChild','Берём последний тег li. firstElementChild выбрал бы первый пункт.'],
+['if item is not None:','Проверяем наличие элемента, чтобы повторный клик по пустому списку не вызвал ошибку.'],
+['    item.remove()','Убираем выбранный пункт со страницы. Остальные элементы остаются на месте.']],
+["Отправка формы","При отправке формы браузер обычно загружает страницу заново. Отмени стандартное действие, чтобы показать результат на месте.","Астра","Сохранить","event.stopPropagation()","event.preventDefault()","Запусти исправленный код и нажми Enter в поле. Под формой останется «Астра».","Астра",
+['event.preventDefault()','Отменяем стандартную отправку формы. stopPropagation лишь останавливает передачу события другим элементам.'],
+['box.textContent = field.value','Выводим введённый текст на этой же странице, без перехода по адресу формы.']],
+["Финал · журнал полётов","Объедини форму, проверку ввода и создание списка. Одна отправка должна добавлять ровно одну запись.","Восток","В журнал","replaceChildren","appendChild","Отправь «Восток», затем «Союз». Обе записи останутся в журнале, поле очистится.","ВостокСоюз",
+['event.preventDefault()','Сохраняем страницу и уже добавленные записи при отправке формы.'],
+['name = field.value.strip()','Читаем название и удаляем случайные пробелы по краям.'],
+['if not name:','Проверяем, осталось ли хоть что-то после очистки.'],
+['    return','При пустом вводе завершаем только этот вызов обработчика. Форма продолжает работать.'],
+['item = document.createElement("li")','Создаём отдельную строку для нового полёта.'],
+['item.textContent = name','Записываем проверенное название внутрь строки.'],
+['box.appendChild(item)','Добавляем строку к журналу, сохраняя всю историю.'],
+['field.value = ""','Очищаем поле для следующей записи. Элементы списка с полем уже не связаны.']]
+];
+
+const lineNotes={
+'from pyscript import display':'Подключаем функцию PyScript для вывода прямо в HTML. Обычный print по умолчанию пишет в консоль.',
+'from pyscript import document':'Получаем доступ к открытой странице через PyScript. document позволяет находить и изменять её элементы из Python.',
+'from pyscript import document, when':'document даёт доступ к HTML, а when связывает события браузера с функциями Python.',
+'box = document.querySelector("#result")':'Находим блок с id="result". Переменная box хранит сам элемент, поэтому менять его можно без повторного поиска.',
+'field = document.querySelector("#field")':'Находим поле с id="field". Сохраняем ссылку на поле, чтобы позже прочитать его текущее значение.',
+'result = document.querySelector("#result")':'Сохраняем ссылку на блок результата. Изменения этого объекта сразу видны в браузере.',
+'box.textContent = "Связь есть"':'Заменяем текст найденного блока. Без этой команды поиск сам по себе ничего не покажет.',
+'box.textContent = field.value':'Читаем текущее значение поля и копируем в блок. Копия сама по себе не обновляется.',
+'document.querySelector("#result").textContent = "Получено"':'В момент клика находим блок результата и заменяем его содержимое подтверждением.',
+'box.textContent = event.target.value':'Берём текст у элемента, который прислал событие. Новая строка появляется при каждом изменении.',
+'box.classList.add("night")':'Добавляем класс night без точки. Браузер применит правило #result.night из CSS.',
+'name = field.value':'Берём имя именно в момент нажатия. При следующем клике Python заново прочитает поле.',
+'box.textContent = f"Привет, {name}!"':'Подставляем значение name вместо фигурных скобок и показываем готовое приветствие.'
+};
+const zeroExtras=practiceZero.map(([title,note,value,button,before,after,test,goal,...lines],i)=>{
+    const n=i+9;
+    const event=({10:"input",13:"keydown",14:"change",15:"change",16:"input",23:"submit",24:"submit"})[n]||"click";
+    const target=n>=23?"form":button?"#go":"#field";
+    const html=[];
+    if(n>=23)html.push('<form>');
+    if(value!==null)html.push('<label>Текст <input id="field" value="'+value+'"></label>');
+    if(n===14)html.push('<label>Планета <select id="field"><option value="EARTH">Земля</option><option value="VENUS">Венера</option></select></label>');
+    if(n===15)html.push('<label><input id="field" type="checkbox"> Включить сигнал</label>');
+    if(n===16)html.push('<label>Мощность <input id="field" type="range" min="0" max="80" step="10" value="0"></label>');
+    if(button)html.push('<button id="go"'+(n===18?' data-route="Север"':'')+'>'+button+'</button>');
+    if(n>=23)html.push('</form>');
+    html.push([21,22,24].includes(n)?'<ul id="result">'+(n===22?'<li>Земля</li><li>Марс</li>':'')+'</ul>':'<div id="result">'+(n===19?'0':'')+'</div>');
+    const py=['from pyscript import document, when','','box = document.querySelector("#result")'];
+    if(value!==null && n!==10)py.push('field = document.querySelector("#field")');
+    py.push('','@when("'+event+'", "'+target+'")','def handle(event):',...lines.map(([line])=>'    '+line));
+    const solution=py.join('\n');
+    const code=solution.replace(after,before);
+    return [title,note,'В Python замени '+before+' на '+after+'.',test,before,after,code,goal,html.join('\n'),Object.fromEntries(lines.map(([k,v])=>[k.trim(),v]))];
+});
+zeroLessons.push(...zeroExtras);
+function explainLine(line,lang,lesson){
+    const t=line.trim();
+    if(lang===2){
+        if(!t)return "Пустая строка отделяет части программы для удобства чтения. На запуск она не влияет.";
+        if(lesson[9]?.[t]||lineNotes[t])return lesson[9]?.[t]||lineNotes[t];
+        if(t.startsWith("display("))return "Передаём текст функции display. target берёт id без решётки, поэтому надпись попадёт в блок result при запуске.";
+        if(t.startsWith("@when")){
+            const [,ev,el]=t.match(/"([^"]+)", "([^"]+)"/);
+            return "Связываем "+({click:"щелчок",input:"каждое изменение ввода",change:"смену выбора",keydown:"нажатие клавиши",submit:"отправку формы"})[ev]+" с функцией ниже. "+el+" указывает на "+({"#go":"кнопку","#field":"поле",form:"форму"})[el]+". При загрузке обработчик только регистрируется.";
+        }
+        if(t.startsWith("def "))return "Объявляем функцию для события. Браузер передаст сведения о действии в event. Строки с отступом выполнятся при событии, а не при загрузке.";
+    }
+    if(lang===1){
+        return ["Устанавливаем шрифт, отступы и цвета страницы. На выполнение Python оформление не влияет.","Задаём полям и кнопкам один размер шрифта, границу и отступы. max-width не даёт им выходить за экран.","Делаем кнопку заметной и показываем курсор для нажатия. Само действие задаёт обработчик Python.","Выделяем область результата фоном и оставляем место для текста до запуска.","Пока блок пуст, CSS рисует подсказку. Она исчезнет после записи текста и не входит в textContent.","Этот стиль действует, когда у блока result есть класс night. Python может добавить или снять его."][lesson.cssLines?.indexOf(line)];
+    }
+    if(t==="<form>")return "Открываем форму. Теперь Enter в поле и клик по кнопке могут вызвать одно событие submit.";
+    if(t==="</form>")return "Закрываем форму. Блок результата ниже остаётся за пределами отправляемых полей.";
+    if(t.includes("<select"))return "Создаём список field. У option надпись видит человек, а значение value получает обработчик.";
+    if(t.includes('type="range"'))return "Ползунок field передаёт значения от 0 до 80 с шагом 10. label подписывает его.";
+    if(t.includes('type="checkbox"'))return "Создаём флажок field. Клик по подписи тоже переключает его состояние.";
+    if(t.includes("<input"))return "Подпись label связывается с полем. id позволяет найти его из Python, а value задаёт текст при первом открытии.";
+    if(t.startsWith("<button"))return "Создаём кнопку с id go. "+(t.includes("data-route")?"Атрибут data-route хранит название маршрута.":lesson[8]?.startsWith("<form>")?"Внутри формы она отправляет её по нажатию.":"На нажатие подпишемся через @when.");
+    if(t.startsWith("<ul"))return "Создаём список result. Его дочерние элементы li — отдельные строки, которыми управляет Python.";
+    if(t.includes('id="other"'))return "Второй блок помогает увидеть, куда попадает вывод при другом идентификаторе.";
+    if(t.includes('id="result"'))return "Создаём видимую область результата. Имя result связывает HTML, правила CSS и Python.";
+    throw Error("Нет пояснения для "+t);
+}
+
+function zeroWalkthrough(root,n,choose){
+    const l=zeroLessons[n-1], parts=zeroStarter(n);
+    parts[2]=parts[2].replace(l[4],l[5]);
+    const escape=escapeMarkup;
+    const guide=document.createElement("div");
+    guide.className="walk";
+    const rows=parts.map((src,i)=>src.split("\n").map((line,j)=>{
+        const why=explainLine(line,i,{...l,cssLines:parts[1].split("\n")});
+        return '<div class="explain"><code><b>'+(j+1)+'</b>'+escape(line||'↵')+'</code><span>'+escape(why)+'</span></div>';
+    }).join(""));
+    const file=['<!doctype html>','<html lang="ru">','<head>','<meta charset="utf-8">','<meta name="viewport" content="width=device-width, initial-scale=1">','<title>'+l[0]+'</title>','<script type="module" src="https://pyscript.net/releases/2026.7.3/core.js"></script>','<style>',parts[1],'</style>','</head>','<body>',parts[0],'<script type="py">',parts[2],'</script>','</body>','</html>'].join("\n");
+    const trigger=n<=4?"Python выполнит команды сверху вниз сразу после загрузки. Чтобы повторить запуск после правки файла, сохрани его и обнови страницу.":"При загрузке Python свяжет функцию с событием. Внутренние строки с отступами пока не выполняются. Дождись загрузки среды и попробуй следующее действие.";
+    guide.innerHTML='<details open><summary>Построчно · как работает решение</summary><div class="walkTabs">'+
+        ['Python','HTML','CSS'].map((name,k)=>'<button aria-label="Разбор '+name+'" data-part="'+[2,0,1][k]+'">'+name+'</button>').join("")+'</div><div class="lines"></div></details>'+
+        '<details><summary>Как написать это самому в редакторе</summary><ol>'+
+        '<li>Создай папку для урока и открой её в VS Code. В ней создай файл <code>index.html</code>. Сохраняй изменения через Ctrl + S. В PyStudio первые шаги уже сделаны за тебя.</li>'+
+        '<li>Начни с шаблона ниже. <code>&lt;!doctype html&gt;</code> выбирает современный режим HTML. Тег html задаёт язык, head содержит настройки. UTF-8 нужен для кириллицы, viewport для ширины экрана телефона, title для заголовка вкладки.</li>'+
+        '<li>В head подключи core.js как модуль. Он загрузит PyScript через интернет. Внутри style напиши правила из вкладки CSS. Закрой style и head. В body вставь HTML урока. Сначала увидишь разметку и оформление без реакции на действия.</li>'+
+        '<li>Под разметкой в body открой <code>&lt;script type="py"&gt;</code>. Набери строки из разбора Python, сохраняя отступы. Закрой script, body и html. В PyStudio во вкладке Python нужны только строки между тегами script.</li>'+
+        '<li>Открой терминал в папке проекта. Если установлен Python, запусти <code>python -m http.server 8000 --bind 127.0.0.1</code>. В Windows можно заменить python на py. Открой <code>http://127.0.0.1:8000/</code> в браузере. Сервер отдаёт файл, а код PyScript выполняется в браузере. Для остановки сервера нажми Ctrl + C.</li>'+
+        '<li>'+trigger+' '+escape(l[3])+'</li>'+
+        '<li>После каждой правки сохраняй файл и обновляй вкладку. Если видна только разметка, открой F12 → Console. Проверь доступ к core.js, совпадение id и отступы. Обновление сбрасывает состояние страницы.</li></ol>'+
+        '<a class="downloadZero" download="index.html">Скачать готовый index.html ↓</a><pre>'+escape(file)+'</pre></details>';
+    root.querySelector(".coach").before(guide);
+    const buttons=guide.querySelectorAll("button");
+    function select(i){
+        guide.querySelector(".lines").innerHTML=rows[i];
+        buttons.forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.part)===i)));
+    }
+    buttons.forEach(b=>b.onclick=()=>{select(+b.dataset.part);choose(+b.dataset.part);});
+    select(2);
+    guide.querySelector("a").href=URL.createObjectURL(new Blob([file],{type:"text/html;charset=utf-8"}));
+}
 function zeroUrl(n){return "playground.html?zero="+n;}
 function zeroDone(n){
     try{return localStorage.getItem("pystudio.zero.done."+n)==="1";}catch{return false;}
@@ -263,8 +420,8 @@ function zeroDone(n){
 function zeroStarter(n){
     const input=[4,6,8].includes(n)?'<label>Текст <input id="field" value="'+(n===4?"Луна":"")+'"></label>\n':"";
     const button={5:"Сигнал",7:"Ночной режим",8:"Поздороваться"}[n];
-    return [input+(button?'<button id="go">'+button+'</button>\n':"")+
-        '<div id="result">'+(n===7?"Панель станции":"")+'</div>'+(n===2||n===3?'\n<p id="other"></p>':""),
+    return [zeroLessons[n-1][8]??(input+(button?'<button id="go">'+button+'</button>\n':"")+
+        '<div id="result">'+(n===7?"Панель станции":"")+'</div>'+(n===2||n===3?'\n<p id="other"></p>':"")),
         'body { font: 18px system-ui; padding: 6%; color: #233832; background: #f7f6ef; }\ninput, button { font: inherit; padding: 10px; max-width: 100%; box-sizing: border-box; border-radius: 12px; border: 1px solid #afbfaf; }\nbutton { background: #20533f; color: white; cursor: pointer; margin-top: 12px; }\n#result { margin-top: 18px; min-height: 28px; padding: 20px; background: #d3efce; border-radius: 16px; }\n#result:empty::after { content: "Здесь появится результат"; color: #415f49; }\n#result.night { background: #14213c; color: #ffd895; }',
         zeroLessons[n-1][6]];
 }
@@ -273,13 +430,14 @@ function zeroGuide(root,n,fields,choose,run){
     document.title=title+" · С нуля · PyStudio";
     root.querySelector("#legacy").hidden=true;
     root.querySelector("#assignment").innerHTML=
-        '<div class="steps"><a href="./#tasks">← Все задания</a><span>Уровень 0 · Шаг '+n+' из 8</span>'+
+        '<div class="steps"><a href="./#tasks">← Все задания</a><span>Уровень 0 · Шаг '+n+' из 24</span>'+
         (n>1?'<a href="'+zeroUrl(n-1)+'">← Назад</a>':'')+'</div>'+
         '<div class="zero"><div><small>Как работает PyScript</small><h1>'+title+'</h1><p>'+escapeMarkup(note)+'</p>'+
-        '<details><summary>Как выглядит подключение в HTML</summary><pre>&lt;script type="module" src="https://pyscript.net/releases/2026.7.3/core.js"&gt;&lt;/script&gt;\n&lt;div id="result"&gt;&lt;/div&gt;\n&lt;script type="py"&gt;\nfrom pyscript import display\ndisplay("Привет!", target="result")\n&lt;/script&gt;</pre><p>Это пример для отдельного сайта. В редакторе подключение уже настроено.</p></details></div>'+
+        '</div>'+
         '<div><strong>Попробуй сам</strong><ol><li>'+escapeMarkup(edit)+'</li><li>Нажми «Запустить» или дождись автозапуска.</li><li>'+escapeMarkup(test)+'</li></ol>'+
         '<button id="point">Выделить в коде</button> <button id="assist">Показать правку</button></div></div>'+
-        '<div class="steps coach"><output role="status" id="feedback"></output><a id="nextZero" href="'+(n===8?'playground.html?task=1':zeroUrl(n+1))+'">'+(n===8?'К первому заданию':'Следующий шаг')+' →</a></div>';
+        '<div class="steps coach"><output role="status" id="feedback"></output><a id="nextZero" href="'+(n===24?'playground.html?task=1':zeroUrl(n+1))+'">'+(n===24?'К первому заданию':'Следующий шаг')+' →</a></div>';
+    zeroWalkthrough(root,n,choose);
     const feedback=root.querySelector("#feedback"), next=root.querySelector("#nextZero");
     const field=fields[2];
     next.hidden=!zeroDone(n);
@@ -302,9 +460,11 @@ function zeroGuide(root,n,fields,choose,run){
         if(state==="loading"){feedback.textContent="Загружаем PyScript…";return;}
         if(state==="edit"){feedback.textContent="Код изменён. Запусти его для проверки.";return;}
         if(state==="error"){feedback.textContent="Запуск не завершился. Проверь подключение, кавычки и отступы в Python.";return;}
-        const ok=n===7?data.night:data.value===zeroLessons[n-1][7];
+        const ok=n===7?data.night:data.value===zeroLessons[n-1][7] &&
+            (n!==9||data.input==="") && (n!==16||field.value.includes("input")) &&
+            (n!==23||field.value.includes("preventDefault(")) && (n!==20||data.strong) && (![21,24].includes(n)||data.count===2) && (n!==24||data.input==="");
         if(ok && (n!==5||!field.value.includes("dblclick")) && (n!==6||!field.value.includes('"click"'))){
-            feedback.textContent=n===8?"✓ Приложение работает! Теперь попробуй задачу без подсказок.":"✓ Получилось! "+["","Python вывел текст на страницу.","target нашёл нужный блок.","Селектор связал Python с HTML.","value вернуло текст поля.","Один клик вызвал функцию.","Текст обновляется при вводе.","Python включил стиль из CSS."][n];
+            feedback.textContent=n===24?"✓ Журнал работает! Переходи к самостоятельной практике.":n>7?"✓ Получилось! "+zeroLessons[n-1][0]+" — шаг пройден.":"✓ Получилось! "+["","Python вывел текст на страницу.","target нашёл нужный блок.","Селектор связал Python с HTML.","value вернуло текст поля.","Один клик вызвал функцию.","Текст обновляется при вводе.","Python включил стиль из CSS."][n];
             next.hidden=false;
             try{localStorage.setItem("pystudio.zero.done."+n,"1");}catch{}
         } else feedback.textContent=n<5?"Ожидаем «"+zeroLessons[n-1][7]+"». Проверь замену "+before+" → "+after+".":test;
@@ -313,7 +473,7 @@ function zeroGuide(root,n,fields,choose,run){
 function watchZero(){
     const report=()=>{
         const box=document.getElementById("result");
-        parent.postMessage(JSON.stringify({zeroResult:{value:box?.textContent.trim(),night:box?.classList.contains("night")}}),"*");
+        parent.postMessage(JSON.stringify({zeroResult:{input:document.getElementById("field")?.value,strong:!!box?.querySelector("strong"),count:box?.children.length,value:box?.textContent.trim(),night:box?.classList.contains("night")}}),"*");
     };
     window.addEventListener("message",e=>{
         if(e.source!==parent||e.data!=="check-zero")return;
@@ -323,7 +483,7 @@ function watchZero(){
 }
 function workshop(){
     const params=new URLSearchParams(location.search);
-    const zero=/^[1-8]$/.test(params.get("zero"))?Number(params.get("zero")):0;
+    const zero=/^(?:[1-9]|1[0-9]|2[0-4])$/.test(params.get("zero"))?Number(params.get("zero")):0;
     const task=!zero && allTasks.find(t=>String(t.id)===params.get("task"));
     const consoleView=document.querySelector(".playground-main");
     if(params.has("console")){
@@ -496,12 +656,13 @@ window.parent.postMessage('{"ready":true}', "*")`;
         const safe=code.replace(/<\/script/gi,"<\\/script");
         const preview=document.createElement("iframe");
         preview.title="Результат PyScript";
-        preview.setAttribute("sandbox","allow-scripts allow-same-origin");
+        preview.setAttribute("sandbox","allow-scripts allow-same-origin"+(zero>=23?" allow-forms":""));
         const url=new URL("playground.html?preview",location.href);
         if(url.hostname==="127.0.0.1") url.hostname="localhost";
         else if(url.hostname==="localhost") url.hostname="127.0.0.1";
         preview.src=url.href;
         page=`<!doctype html><html lang="ru"><head><meta charset="utf-8">
+            ${zero>=23?`<meta http-equiv="Content-Security-Policy" content="form-action 'none'">`:""}
             <meta name="viewport" content="width=device-width,initial-scale=1">
             <style>body{overflow-wrap:anywhere}pre{white-space:pre-wrap}script[type=py]{display:none}${css}</style>
             <script type="module" src="https://pyscript.net/releases/2026.7.3/core.js"><\/script>
@@ -575,7 +736,9 @@ function catalog() {
         const showGuides=(guided||level===-1)&&!topic;
         const lessons=zeroLessons.map(([name],i)=>({name,n:i+1})).filter(t=>t.name.toLowerCase().includes(query)||query==="0");
         path.hidden=!showGuides||!lessons.length;
-        path.innerHTML='<small>УРОВЕНЬ 0 · С НУЛЯ</small><h3>Как Python работает на странице</h3><p>8 коротких шагов с проверкой результата. Начни с готового кода.</p><div>'+lessons.map(t=>'<a href="'+zeroUrl(t.n)+'">'+(zeroDone(t.n)?"✓ ":"0."+t.n+"  ")+t.name+'</a>').join("")+'</div>';
+        path.classList.toggle("compact",!guided&&!query);
+        path.innerHTML='<small>УРОВЕНЬ 0 · С НУЛЯ</small><h3>Как Python работает на странице</h3><p>24 коротких шага с проверкой результата. Начни с готового кода.</p><button id="allZero">Все 24 шага →</button><div>'+lessons.map(t=>'<a href="'+zeroUrl(t.n)+'">'+(zeroDone(t.n)?"✓ ":"0."+t.n+"  ")+t.name+'</a>').join("")+'</div>';
+        path.querySelector("#allZero").onclick=()=>document.querySelector("#levels").children[1].click();
         document.querySelector("#exercises").hidden=guided;
         document.querySelector("#count").hidden=guided;
         const finals=document.querySelector(".finals");
@@ -1023,7 +1186,7 @@ if(document.querySelector("#library")){
         const unfinished=zeroLessons.findIndex((_,i)=>!zeroDone(i+1));
         const start=document.querySelector("#startZero");
         start.href=zeroUrl(unfinished<0?1:unfinished+1);
-        start.textContent=unfinished<0?"✓ Повторить уровень 0":unfinished?"Уровень 0 · Шаг "+(unfinished+1)+" →":"С нуля · 8 шагов →";
+        start.textContent=unfinished<0?"✓ Повторить уровень 0":unfinished?"Уровень 0 · Шаг "+(unfinished+1)+" →":"С нуля · 24 шага →";
         link.href=next?.url||"#tasks";
         link.textContent=!next?"Повторить задания →":count||states.some(row=>row.some(Boolean))?"Продолжить · № "+next.id+" →":"Начать практику →";
     }
