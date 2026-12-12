@@ -821,7 +821,7 @@ function globe(canvas) {
     let yaw=.56, pitch=0, zoom=1, radius=1;
     const target = {yaw,pitch,zoom};
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let playing = !reduced;
+    let playing = !reduced && !matchMedia("(max-width: 850px), (pointer: coarse)").matches;
     const groups = document.createElement("div");
     groups.className="group-picker";
     levels.forEach((label,index)=>{
@@ -833,6 +833,7 @@ function globe(canvas) {
             turnTo(-index*2*PI/3);
             target.pitch=0;
             target.zoom=1;
+            if(inView && !frameId)frameId=requestAnimationFrame(frame);
         };
         groups.append(button);
     });
@@ -1058,6 +1059,7 @@ function globe(canvas) {
     }
 
     function motion(on) {
+        if(on && inView && !frameId) frameId=requestAnimationFrame(frame);
         if(playing===on && pause.dataset.ready) return;
         pause.dataset.ready="true";
         playing=on;
@@ -1076,12 +1078,14 @@ function globe(canvas) {
         target.zoom=Math.max(2.4,target.zoom);
         if(compact){yaw=target.yaw;pitch=target.pitch;zoom=target.zoom;draw();}
         motion(false);
+        if(inView && !frameId)frameId=requestAnimationFrame(frame);
     }
     function resize(value) {
         target.zoom=clamp(value,1,6);
         if(target.zoom<=1.3) select(null);
         if(compact && !pointers.size){zoom=target.zoom;pitch=target.pitch;yaw=target.yaw;draw();}
         motion(false);
+        if(inView && !frameId)frameId=requestAnimationFrame(frame);
     }
     function nearest(event) {
         const rect=canvas.getBoundingClientRect();
@@ -1126,6 +1130,7 @@ function globe(canvas) {
         pointers.set(e.pointerId,e);
         if(old) resize(target.zoom*spread()/old);
         else {
+            if(inView && !frameId)frameId=requestAnimationFrame(frame);
             target.yaw+=dx/radius;
             target.pitch=clamp(target.pitch-dy/radius,-1.26,1.26);
         }
@@ -1165,6 +1170,7 @@ function globe(canvas) {
     }).observe(canvas);
     let lastTime=0;
     function frame(time){
+        frameId=0;
         if(compact && playing && time-lastTime<31){frameId=requestAnimationFrame(frame);return;}
         const dt=Math.min(48,time-lastTime);
         lastTime=time;
@@ -1179,7 +1185,7 @@ function globe(canvas) {
                 draw();
             }
         }
-        if(inView)frameId=requestAnimationFrame(frame);
+        if(inView && (playing || Math.abs(target.yaw-yaw)+Math.abs(target.pitch-pitch)+Math.abs(target.zoom-zoom)>.00005))frameId=requestAnimationFrame(frame);
     }
     motion(playing);
     new ResizeObserver(()=>{if(inView)draw()}).observe(canvas);
