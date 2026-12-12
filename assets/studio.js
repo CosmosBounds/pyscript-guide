@@ -304,14 +304,15 @@ function globe(canvas) {
     }
     // Cache the illustrations so camera movement only transforms bitmaps.
     function sprite(p){
-        if(p.image) return p.image;
+        const quality=zoom>2.7 && p.z>.65 ? 4 : 2;
+        if(p.image && p.image.width>=100*quality) return p.image;
         const t=p.task;
         const hue=[153,35,350][t.level];
         const image=document.createElement("canvas");
-        image.width=200;
-        image.height=148;
+        image.width=100*quality;
+        image.height=74*quality;
         const ctx=image.getContext("2d");
-        ctx.setTransform(2,0,0,2,100,74);
+        ctx.setTransform(quality,0,0,quality,image.width/2,image.height/2);
         ctx.beginPath();
         ctx.roundRect(-50,-37,100,74,8);
         ctx.clip();
@@ -363,7 +364,7 @@ function globe(canvas) {
     function draw() {
         if (!canvas.clientWidth) return;
         const width=canvas.clientWidth, height=canvas.clientHeight;
-        const scale=Math.min(devicePixelRatio,2);
+        const scale=Math.min(devicePixelRatio,1.5);
         if(canvas.width!==Math.round(width*scale)||canvas.height!==Math.round(height*scale)){
             canvas.width=Math.round(width*scale);
             canvas.height=Math.round(height*scale);
@@ -374,25 +375,29 @@ function globe(canvas) {
         const cx = width * (narrow ? .5 : .59);
         const cy = height * (narrow ? (.49-.17*clamp((zoom-1)/.9,0,1)) : .47);
         radius=Math.min(width * (narrow ? .46 : .39),height*.43)*zoom;
+        const halfWidth=width/2+radius*.17;
+        const halfHeight=height/2+radius*.17;
+        const pitchSin=sin(pitch), pitchCos=cos(pitch);
         visible=[];
         for (const p of points) {
             const angle=p.lon+yaw;
             const x=cos(p.lat)*sin(angle);
+            if(Math.abs(cx+x*radius-width/2)>halfWidth) continue;
             const depth=cos(p.lat)*cos(angle);
-            const y=sin(p.lat)*cos(pitch)-depth*sin(pitch);
-            const z=sin(p.lat)*sin(pitch)+depth*cos(pitch);
+            const y=sin(p.lat)*pitchCos-depth*pitchSin;
+            const z=sin(p.lat)*pitchSin+depth*pitchCos;
             if(z<.055) continue;
             p.x=cx+x*radius;
             p.y=cy+y*radius;
             p.z=z;
-            p.distance=Math.hypot(x,y);
-            if(Math.abs(p.x-width/2)>width/2+radius*.15||Math.abs(p.y-height/2)>height/2+radius*.15) continue;
+
+            if(Math.abs(p.y-height/2)>halfHeight) continue;
             visible.push(p);
         }
-        visible.sort((a,b)=>a.z-b.z);
+
         if(zoom<=1.3) select(null);
         else if(!pointers.size && Math.abs(target.yaw-yaw)+Math.abs(target.pitch-pitch)<.025) {
-            select(visible.at(-1));
+            select(visible.reduce((best,p)=>!best || p.z>best.z ? p : best,null));
         }
         for(const p of visible){
             const t=p.task;
@@ -414,7 +419,7 @@ function globe(canvas) {
                 ctx.roundRect(-50,-37,100,74,8);
                 ctx.stroke();
             }
-            if(zoom>1.3){
+            if(zoom>1.3 && p.z>.52){
                 ctx.fillStyle="#fff";
                 ctx.font="bold 11px Segoe UI";
                 t.name.split(" · ").forEach((line,i)=>ctx.fillText(line,-42,8+i*14,85));
@@ -449,16 +454,18 @@ function globe(canvas) {
         return visible.reduce((best,p)=>!best||distance(p)<distance(best)?p:best,null);
     }
     canvas.onwheel=event=>{
+        if(!event.shiftKey && !event.ctrlKey && zoom<=1.3) return;
+        if(event.deltaY>0 && target.zoom===1) return;
         event.preventDefault();
-        const delta=event.deltaY*(event.deltaMode===1?16:1);
+        const delta=(event.deltaY || event.deltaX)*(event.deltaMode===1?16:1);
         if(delta<0 && target.zoom===1){
             const point=nearest(event);
-            if(point){
+            if(point && Math.hypot(point.x-event.offsetX,point.y-event.offsetY)<radius*.15){
                 turnTo(-point.lon);
                 target.pitch=point.lat;
             }
         }
-        resize(target.zoom*Math.exp(-clamp(delta,-150,150)*.0016));
+        resize(target.zoom*Math.exp(-clamp(delta,-150,150)*(event.ctrlKey ? .008 : .0016)));
     };
     let moved=false;
     const spread=()=>{
@@ -487,7 +494,10 @@ function globe(canvas) {
     };
     canvas.onpointerup=e=>{
         pointers.delete(e.pointerId);
-        if(!moved) focusPoint(nearest(e));
+        if(!moved) {
+            const point=nearest(e);
+            if(point && Math.hypot(point.x-e.offsetX,point.y-e.offsetY)<radius*.15) focusPoint(point);
+        }
         else draw();
     };
     canvas.onpointercancel=e=>pointers.delete(e.pointerId);
@@ -506,11 +516,16 @@ function globe(canvas) {
         else if(e.key==="-") resize(target.zoom/1.5);
         else if(e.key==="Escape") resize(1);
     };
+    let inView=false;
+    new IntersectionObserver(([entry])=>{
+        inView=entry.isIntersecting;
+        if(inView) draw();
+    }).observe(canvas);
     let lastTime=0;
     function frame(time){
         const dt=Math.min(48,time-lastTime);
         lastTime=time;
-        if(canvas.clientWidth){
+        if(inView && canvas.clientWidth){
             if(playing) target.yaw+=dt*.000045;
             const smoothing=reduced?1:1-Math.exp(-dt/(pointers.size?38:115));
             const delta=Math.abs(target.yaw-yaw)+Math.abs(target.pitch-pitch)+Math.abs(target.zoom-zoom);
@@ -529,6 +544,12 @@ function globe(canvas) {
 }
 
 if(document.querySelector("#library")){
+    document.querySelector("#lesson-code").textContent=document.querySelector(".lab code").textContent;
+    setTimeout(()=>{
+        if(document.querySelector("#hello").disabled){
+            document.querySelector("#result").textContent="Python ещё загружается. Проверь подключение к интернету и обнови страницу.";
+        }
+    },20000);
     catalog();
     globe(document.querySelector("canvas"));
     function route(){

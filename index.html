@@ -3,13 +3,48 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PyStudio</title>
 <link rel="stylesheet" href="assets/studio.css">
-<script defer src="assets/studio.js"></script></head>
+<script type="module" src="https://pyscript.net/releases/2026.7.3/core.js"></script><script defer src="assets/studio.js"></script></head>
 <body><header><a class="brand" href="./#home"><b>◈</b> PyStudio</a>
 <nav aria-label="Разделы"><a href="./#home">Начало</a><a href="./#tasks">Задания</a><a href="./#notes">Конспекты</a><a href="./#sites">Сайты</a><a href="playground.html">Песочница</a></nav></header><main><section id="home">
+<div class="intro">
+  <div>
+    <small>ПРАКТИКУМ · PYSCRIPT</small>
+    <h1>Python<br><em>в браузере</em></h1>
+    <p>PyScript запускает Python прямо на странице. Научись читать данные из формы, обрабатывать клики и менять содержимое сайта.</p>
+    <a class="cta" href="#notes">Изучить PyScript →</a>
+    <a class="examples-link" href="#sites">Посмотреть сайты ↗</a>
+  </div>
+  <div class="lab">
+    <strong>Первый обработчик</strong>
+    <pre><code><span>from</span> pyscript <span>import</span> document, when
+
+<em>@when("click", "#hello")</em>
+<span>def</span> greet(event):
+    name = document.querySelector("#name").value
+    result = document.querySelector("#result")
+    result.textContent = f"Привет, {name}!"</code></pre>
+    <label for="name">Измени имя и нажми кнопку</label>
+    <div class="try"><input id="name" maxlength="60" value="Мир"><button id="hello" disabled>Поздороваться</button></div>
+    <output id="result" aria-live="polite">Загрузка Python…</output>
+    <script type="py">
+from pyscript import document, when
+
+@when("click", "#hello")
+def greet(event):
+    name = document.querySelector("#name").value
+    result = document.querySelector("#result")
+    result.textContent = f"Привет, {name}!"
+
+document.querySelector("#hello").disabled = False
+document.querySelector("#result").textContent = "Python готов к запуску"
+    </script>
+  </div>
+</div>
+<div class="metrics"><a href="#notes"><b>3</b> урока PyScript</a><a href="#sites"><b>2</b> мини-проекта</a><a href="#tasks"><b>360</b> задач Python</a></div>
 <div class="atlas">
 <canvas tabindex="0" aria-label="Глобус задач. Стрелки выбирают задание, плюс и минус меняют масштаб, Enter открывает редактор."></canvas>
-<div class="caption"><small>PYTHON · 360 ЗАДАНИЙ</small><h1>Глобус задач</h1>
-<p>Вращай мышью или пальцем. Приблизь карточку колёсиком или нажми на неё.</p></div>
+<div class="caption"><small>PYTHON · 360 ЗАДАНИЙ</small><h2>Глобус задач</h2>
+<p>Вращай мышью или пальцем. Нажми на карточку для приближения. Для плавного масштаба удерживай Shift и крути колёсико.</p></div>
 <div class="focus" hidden></div>
 <div class="dock"><button id="pause" aria-label="Вращение">Ⅱ</button><button id="minus" aria-label="Отдалить">−</button><button id="fit">Вся сфера</button><button id="plus" aria-label="Приблизить">+</button></div>
 </div></section>
@@ -17,7 +52,43 @@
 <aside><small>ПРАКТИКА</small><h3>Python · 360 задач</h3><div id="levels"></div><h4>Темы</h4><div id="topics"></div></aside>
 <div class="catalog"><small>PYTHON / ПРАКТИКА</small><h2>Задания</h2>
 <input type="search" placeholder="Поиск по названию или номеру" aria-label="Поиск заданий">
-<p id="count"></p><div id="exercises"></div></div></section><section id="notes" hidden><small>СПРАВОЧНИК</small><h2>Конспекты</h2><div id="library"></div></section>
-<section id="sites" hidden><small>ГАЛЕРЕЯ</small><h2>Сайты на Python</h2><p>HTML и CSS задают внешний вид. Python обрабатывает действия посетителей прямо в браузере.</p>
+<p id="count"></p><div id="exercises"></div></div></section><section id="notes" hidden><small>СПРАВОЧНИК</small><h2>PyScript</h2>
+<article><details open><summary>1. Подключи Python к странице</summary>
+<p>Создай index.html и помести этот фрагмент в тело страницы. При открытии браузер загрузит PyScript. Атрибут type="py" укажет, какой код выполнить. Для первого запуска понадобится интернет.</p>
+<pre>&lt;script type="module"
+  src="https://pyscript.net/releases/2026.7.3/core.js"&gt;&lt;/script&gt;
+&lt;script type="py"&gt;
+from pyscript import display
+display("Первая страница")
+&lt;/script&gt;</pre>
+<p>Открой страницу через локальный сервер. Ты увидишь надпись «Первая страница». Поменяй сообщение и обнови вкладку.</p></details></article>
+<article><details><summary>2. Свяжи HTML и Python</summary>
+<p>Перед блоком Python добавь поле, кнопку и область ответа. У каждого элемента свой идентификатор. В селекторе перед ним ставят решётку.</p>
+<pre>&lt;input id="name" value="Мир"&gt;
+&lt;button id="hello"&gt;Поздороваться&lt;/button&gt;
+&lt;output id="result"&gt;&lt;/output&gt;</pre>
+<p>Замени содержимое блока Python следующим кодом. Свойство value хранит введённый текст, а textContent задаёт текст на странице.</p>
+<pre>from pyscript import document
+field = document.querySelector("#name")
+document.querySelector("#result").textContent = field.value</pre>
+<p>Измени имя. Ответ пока остаётся прежним, потому что Python прочитал поле один раз при загрузке.</p></details></article>
+<article><details><summary>3. Добавь реакцию на нажатие</summary>
+<p>Замени Python из второго урока обработчиком с главной. Декоратор @when связывает событие click с функцией greet. Теперь при каждом нажатии функция читает актуальное имя.</p>
+<pre id="lesson-code"></pre><p>Попробуй заменить приветствие на сообщение о длине имени. Внутри фигурных скобок напиши len(name).</p></details><a href="#home">Проверить приветствие на главной →</a></article>
+<h3>Справочник к задачам Python</h3><div id="library"></div></section>
+<section id="sites" hidden><small>ГАЛЕРЕЯ</small><h2>Сайты на Python</h2>
+<h3>PyScript в браузере</h3>
+<p>Открой приложение из документации PyScript и проверь, как оно реагирует на ввод.</p>
+<div class="cards">
+<a class="card" href="https://docs.pyscript.net/2026.6.2/example-apps/colour-picker/" target="_blank" rel="noopener"><small>СОБЫТИЯ</small><h3>Палитра цветов ↗</h3><p>Передвинь ползунок и проследи, как меняются цвет и его числовое представление.</p></a>
+<a class="card" href="https://docs.pyscript.net/2026.6.2/example-apps/pirate-translator/" target="_blank" rel="noopener"><small>РАБОТА С ТЕКСТОМ</small><h3>Пиратский переводчик ↗</h3><p>Введи английскую фразу. Python обработает текст и покажет перевод прямо на странице.</p></a>
+</div>
+<h3>Python на сервере</h3>
+<p>На этих сайтах Python обрабатывает запросы на сервере, а браузер получает готовый ответ.</p>
+<div class="cards">
+<div class="card"><h3><a href="https://pypi.org/" target="_blank" rel="noopener">PyPI ↗</a></h3><p>Каталог пакетов Python. Найди библиотеку и открой историю версий.</p><a class="doc-link" href="https://github.com/pypi/warehouse">Исходный код Warehouse ↗</a></div>
+<div class="card"><h3><a href="https://www.djangoproject.com/" target="_blank" rel="noopener">Django ↗</a></h3><p>Сайт веб-фреймворка с новостями, выпусками и документацией.</p><a class="doc-link" href="https://github.com/django/djangoproject.com">Исходный код сайта ↗</a></div>
+</div>
+<h3>Учебные мини-проекты PyStudio</h3>
 <div class="cards"><a class="card" href="demos.html#shop"><div class="preview green">flora<span>✳</span></div><h3>Магазин растений ↗</h3><p>Собери корзину и посмотри итог.</p></a>
 <a class="card" href="demos.html#music"><div class="preview pink">wave<span>▥</span></div><h3>Музыкальная афиша ↗</h3><p>Отфильтруй концерты по жанру.</p></a></div></section></main></body></html>
