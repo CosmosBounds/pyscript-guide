@@ -3,17 +3,48 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Песочница Python · PyStudio</title>
+  <script>
+    if (location.search === "?preview" && parent !== window) {
+      window.addEventListener("message", function render(event) {
+        const expected = new URL(location.href);
+        if (expected.hostname === "localhost") expected.hostname = "127.0.0.1";
+        else if (expected.hostname === "127.0.0.1") expected.hostname = "localhost";
+        if (event.origin !== expected.origin || event.source !== parent || typeof event.data?.page !== "string") return;
+        window.removeEventListener("message", render);
+        document.open();
+        document.write(event.data.page);
+        document.close();
+      });
+      parent.postMessage('{"request":true}', "*");
+    }
+  </script>
+  <title>Песочница PyScript · PyStudio</title>
   <link rel="icon" type="image/png" href="./assets/favicon.png">
   <link rel="stylesheet" href="https://pyscript.net/releases/2026.7.3/core.css">
   <link rel="stylesheet" href="./assets/studio.css">
-  <script type="module" src="https://pyscript.net/releases/2026.7.3/core.js"></script>
-  <script defer src="./assets/studio.js"></script><script type="module" src="./assets/editor.js"></script>
+
+
 </head>
 <body>
   <header><a class="brand" href="./#home"><b>◈</b> PyStudio</a>
 <nav aria-label="Разделы"><a href="./#home">Начало</a><a href="./#tasks">Задания</a><a href="./#notes">Конспекты</a><a href="./#sites">Сайты</a><a href="playground.html">Песочница</a></nav></header>
-  <main class="playground-main">
+  <main id="work" hidden>
+    <div id="assignment"><small>PYSCRIPT</small><h1>Песочница</h1><p>Измени разметку, стиль или обработчик Python и проверь результат справа.</p></div>
+    <div class="workbar">
+      <div><button data-tab>HTML</button><button data-tab>CSS</button><button data-tab>Python</button></div>
+      <label><input id="auto" type="checkbox" checked> Автозапуск</label>
+      <button id="reset">Сбросить</button><button id="launch">▶ Запустить</button>
+    </div>
+    <div class="workspace">
+      <textarea aria-label="HTML" spellcheck="false"></textarea>
+      <textarea aria-label="CSS" spellcheck="false"></textarea>
+      <textarea aria-label="Python" spellcheck="false"></textarea>
+      <div id="preview"></div>
+    </div>
+    <div class="steps"><span id="message" role="status"></span><a id="legacy">Консоль Python и прежний черновик ↗</a></div>
+    <p>PyScript подключён автоматически. Ctrl + Enter запускает код. При каждом запуске страница создаётся заново.</p>
+  </main>
+  <main class="playground-main" hidden>
     <p class="eyebrow"><span class="pixel"></span> Python в браузере</p>
     <h1>Песочница Python</h1>
     <p class="playground-intro">Напиши программу или измени пример. Выбери «По шагам», чтобы проследить за значениями переменных.</p>
@@ -45,5 +76,15 @@
     <p class="playground-note">Код и входные данные сохраняются в этом браузере. Для запуска также можно нажать Ctrl+Enter.</p>
     <p><a class="doc-link" href="./#tasks">← К заданиям</a></p>
   </main>
+  <script>
+    if (location.search !== "?preview") {
+      const studio = document.createElement("script");
+      studio.src = "./assets/studio.js";
+      studio.onload = () => {
+        if (new URLSearchParams(location.search).has("console")) import("./assets/editor.js");
+      };
+      document.head.append(studio);
+    }
+  </script>
 </body>
 </html>
