@@ -3,46 +3,39 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Песочница Python · PyScript с нуля</title>
+  <title>Песочница Python · PyStudio</title>
   <link rel="icon" type="image/png" href="./assets/favicon.png">
   <link rel="stylesheet" href="https://pyscript.net/releases/2026.7.3/core.css">
-  <link rel="stylesheet" href="./assets/site.css">
+  <link rel="stylesheet" href="./assets/studio.css">
   <script type="module" src="https://pyscript.net/releases/2026.7.3/core.js"></script>
-  <script type="module" src="./assets/editor.js"></script>
+  <script defer src="./assets/studio.js"></script><script type="module" src="./assets/editor.js"></script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="./"><span class="brand-icon" aria-hidden="true">¶</span><span>PyScript с нуля</span></a>
-      <nav class="header-links" aria-label="Разделы сайта">
-        <a class="header-doc" href="./">К главам</a>
-        <a class="header-doc" href="https://docs.python.org/3/">Документация <span aria-hidden="true">↗</span></a>
-      </nav>
-    </div>
-  </header>
+  <header><a class="brand" href="./#home"><b>◈</b> PyStudio</a>
+<nav aria-label="Разделы"><a href="./#home">Начало</a><a href="./#tasks">Задания</a><a href="./#notes">Конспекты</a><a href="./#sites">Сайты</a><a href="playground.html">Песочница</a></nav></header>
   <main class="playground-main">
     <p class="eyebrow"><span class="pixel"></span> Python в браузере</p>
     <h1>Песочница Python</h1>
-    <p class="playground-intro">Напишите свою программу или измените пример. Если программа использует <code>input()</code>, заранее укажите входные данные. Каждому вызову соответствует отдельная строка.</p>
-    <div class="editor playground-editor" data-source="./python/playground.py" data-draft-key="pyscript-guide.playground.v1">
+    <p class="playground-intro">Напиши программу или измени пример. Выбери «По шагам», чтобы проследить за значениями переменных.</p>
+    <div class="guide"></div><div class="editor playground-editor" data-source="./python/playground.py" data-draft-key="pyscript-guide.playground.v1">
       <div class="editor-toolbar">
         <label for="playground-code"><span aria-hidden="true">&lt;/&gt;</span> Код Python</label>
         <div class="editor-actions">
           <button type="button" class="reset-button" disabled><span aria-hidden="true">↺</span> <span>Исходный код</span></button>
-          <button type="button" class="run-button" disabled><span class="play" aria-hidden="true"></span> Запустить</button>
+          <button class="step" disabled>По шагам</button><button type="button" class="run-button" disabled><span class="play" aria-hidden="true"></span> Запустить</button>
         </div>
       </div>
       <div class="editor-body">
         <pre class="line-numbers" aria-hidden="true">1</pre>
         <div class="editor-field">
           <pre class="highlighted-code" aria-hidden="true"></pre>
-          <textarea id="playground-code" rows="12" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" disabled></textarea>
+          <textarea id="playground-code" rows="8" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" disabled></textarea>
         </div>
       </div>
-      <div class="playground-input">
+      <div class="trace" hidden><div class="controls"><button class="prev">← Назад</button><strong></strong><button class="next">Далее →</button></div><pre></pre></div><div class="playground-input">
         <label for="playground-input">Входные данные</label>
-        <p>Например, для двух вызовов <code>input()</code> напишите два значения на отдельных строках.</p>
-        <textarea id="playground-input" class="standard-input" rows="4" spellcheck="false" placeholder="Например&#10;Фонарь&#10;3"></textarea>
+        <p>Одна строка на каждый input().</p>
+        <textarea id="playground-input" class="standard-input" rows="2" spellcheck="false" placeholder="Например&#10;Фонарь&#10;3"></textarea>
       </div>
       <div class="output">
         <p class="output-label"><span aria-hidden="true">›_</span> Результат</p>
@@ -50,7 +43,7 @@
       </div>
     </div>
     <p class="playground-note">Код и входные данные сохраняются в этом браузере. Для запуска также можно нажать Ctrl+Enter.</p>
-    <p><a class="doc-link" href="./">← Вернуться к главам</a></p>
+    <p><a class="doc-link" href="./#tasks">← К заданиям</a></p>
   </main>
 </body>
 </html>

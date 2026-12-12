@@ -12,6 +12,11 @@ const types = {
 };
 const assets = new Set([
     "/index.html",
+    "/demos.html",
+    "/assets/studio.css",
+    "/assets/studio.js",
+    "/python/task.py",
+    "/python/demos.py",
     "/playground.html",
     "/assets/site.css",
     "/assets/book.css",
@@ -59,5 +64,5 @@ server.on("error", error => {
 });
 
 server.listen(port, host, () => {
-    console.log("Методичка открыта по адресу " + "http://" + host + ":" + server.address().port + "/");
+    console.log("PyStudio доступен по адресу " + "http://" + host + ":" + server.address().port + "/");
 });
