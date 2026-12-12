@@ -302,17 +302,26 @@ function globe(canvas) {
         panel.innerHTML = `<small style="color:${colors[t.level]}">● ${levels[t.level]} · № ${t.id}</small>
             <h3>${t.name}</h3><p>${t.description}</p><a class="cta" href="${t.url}">Решить ↗</a>`;
     }
-    // Cache the illustrations so camera movement only transforms bitmaps.
-    function sprite(p){
-        const quality=zoom>2.7 && p.z>.65 ? 4 : 2;
-        if(p.image && p.image.width>=100*quality) return p.image;
-        const t=p.task;
+    // Build two immutable sheets once. Reuse the glyphs at every camera angle.
+    const sheets = [false,true].map(detailed=>{
+        const sheet=typeof OffscreenCanvas==="function"
+            ? new OffscreenCanvas(4080,2736)
+            : document.createElement("canvas");
+        sheet.width=4080;
+        sheet.height=2736;
+        const brush=sheet.getContext("2d",{willReadFrequently:true});
+        for(const [index,p] of points.entries()){
+            p.left=(index%20)*204+2;
+            p.top=Math.floor(index/20)*152+2;
+            brush.save();
+            brush.setTransform(2,0,0,2,p.left+100,p.top+74);
+            paintCard(brush,p.task,detailed);
+            brush.restore();
+        }
+        return sheet.transferToImageBitmap?.() ?? sheet;
+    });
+    function paintCard(ctx,t,detailed){
         const hue=[153,35,350][t.level];
-        const image=document.createElement("canvas");
-        image.width=100*quality;
-        image.height=74*quality;
-        const ctx=image.getContext("2d");
-        ctx.setTransform(quality,0,0,quality,image.width/2,image.height/2);
         ctx.beginPath();
         ctx.roundRect(-50,-37,100,74,8);
         ctx.clip();
@@ -358,13 +367,16 @@ function globe(canvas) {
         ctx.fillStyle=colors[t.level];
         ctx.font="bold 21px monospace";
         ctx.fillText("№"+t.id,-42,-10);
-        p.image=image;
-        return image;
+        if(detailed){
+            ctx.fillStyle="#fff";
+            ctx.font="bold 11px Segoe UI";
+            t.name.split(" · ").forEach((line,i)=>ctx.fillText(line,-42,8+i*14,85));
+        }
     }
     function draw() {
         if (!canvas.clientWidth) return;
         const width=canvas.clientWidth, height=canvas.clientHeight;
-        const scale=Math.min(devicePixelRatio,1.5);
+        const scale=Math.min(devicePixelRatio,1.25);
         if(canvas.width!==Math.round(width*scale)||canvas.height!==Math.round(height*scale)){
             canvas.width=Math.round(width*scale);
             canvas.height=Math.round(height*scale);
@@ -399,6 +411,7 @@ function globe(canvas) {
         else if(!pointers.size && Math.abs(target.yaw-yaw)+Math.abs(target.pitch-pitch)<.025) {
             select(visible.reduce((best,p)=>!best || p.z>best.z ? p : best,null));
         }
+        const sheet=sheets[zoom>1.3 ? 1 : 0];
         for(const p of visible){
             const t=p.task;
             const size=radius*.172;
@@ -411,7 +424,7 @@ function globe(canvas) {
                 -sin(p.lat)*sin(angle), cos(p.lat)*cos(pitch)+sin(p.lat)*cos(angle)*sin(pitch), 0, 0);
             ctx.scale(radius*p.width/100,size/100);
             ctx.globalAlpha=Math.min(1,(p.z-.055)*7)*(.22+.78*p.z*p.z);
-            ctx.drawImage(sprite(p),-50,-37,100,74);
+            ctx.drawImage(sheet,p.left,p.top,200,148,-50,-37,100,74);
             if(p===selected){
                 ctx.strokeStyle=colors[t.level];
                 ctx.lineWidth=3;
@@ -419,16 +432,14 @@ function globe(canvas) {
                 ctx.roundRect(-50,-37,100,74,8);
                 ctx.stroke();
             }
-            if(zoom>1.3 && p.z>.52){
-                ctx.fillStyle="#fff";
-                ctx.font="bold 11px Segoe UI";
-                t.name.split(" · ").forEach((line,i)=>ctx.fillText(line,-42,8+i*14,85));
-            }
+
             ctx.restore();
         }
     }
 
     function motion(on) {
+        if(playing===on && pause.dataset.ready) return;
+        pause.dataset.ready="true";
         playing=on;
         pause.textContent=on?"Ⅱ":"▶";
         pause.setAttribute("aria-label",on?"Приостановить вращение":"Вращать");
@@ -476,6 +487,9 @@ function globe(canvas) {
         canvas.setPointerCapture(e.pointerId);
         pointers.set(e.pointerId,e);
         moved=pointers.size>1;
+        target.yaw=yaw;
+        target.pitch=pitch;
+        target.zoom=zoom;
         motion(false);
     };
     canvas.onpointermove=e=>{
@@ -498,10 +512,13 @@ function globe(canvas) {
             const point=nearest(e);
             if(point && Math.hypot(point.x-e.offsetX,point.y-e.offsetY)<radius*.15) focusPoint(point);
         }
-        else draw();
+        else if(!pointers.size) draw();
     };
     canvas.onpointercancel=e=>pointers.delete(e.pointerId);
-    pause.onclick=()=>motion(!playing);
+    pause.onclick=()=>{
+        if(playing) target.yaw=yaw;
+        motion(!playing);
+    };
     document.querySelector("#fit").onclick=()=>{ target.pitch=0; resize(1); };
     document.querySelector("#plus").onclick=()=>resize(target.zoom*1.5);
     document.querySelector("#minus").onclick=()=>resize(target.zoom/1.5);
@@ -523,11 +540,11 @@ function globe(canvas) {
     }).observe(canvas);
     let lastTime=0;
     function frame(time){
-        const dt=Math.min(48,time-lastTime);
+        const dt=Math.min(32,time-lastTime);
         lastTime=time;
         if(inView && canvas.clientWidth){
-            if(playing) target.yaw+=dt*.000045;
-            const smoothing=reduced?1:1-Math.exp(-dt/(pointers.size?38:115));
+            if(playing) target.yaw+=dt*.000035/zoom;
+            const smoothing=reduced?1:1-Math.exp(-dt/(pointers.size?26:130));
             const delta=Math.abs(target.yaw-yaw)+Math.abs(target.pitch-pitch)+Math.abs(target.zoom-zoom);
             if(delta>.00005){
                 yaw+=(target.yaw-yaw)*smoothing;
