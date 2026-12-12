@@ -841,7 +841,9 @@ function globe(canvas) {
         const link=document.createElement("a");
         link.href=task.url;
         link.className="polar";
-        link.innerHTML='<b>✦</b><span><small>Гранд-задача '+(i+1)+'</small>'+task.title+'</span>↗';
+        link.title="Гранд-задача № "+task.id+" · "+task.title;
+        link.setAttribute("aria-label",link.title);
+        link.innerHTML='<b aria-hidden="true">'+(i?'❄':'✦')+'</b><span>'+task.title+'</span><small>№ '+task.id+'</small>';
         canvas.after(link);
         return link;
     });
@@ -858,24 +860,31 @@ function globe(canvas) {
         panel.innerHTML = `<small style="color:${colors[t.level]}">● ${levels[t.level]} · № ${t.id}</small>
             <h3>${t.name}</h3><p>${t.description}</p><a class="cta" href="${t.url}">Решить ↗</a>`;
     }
-    // Build two immutable sheets once. Reuse the glyphs at every camera angle.
-    const sheets = [false,true].map(detailed=>{
-        const sheet=typeof OffscreenCanvas==="function"
-            ? new OffscreenCanvas(4080,2736)
-            : document.createElement("canvas");
-        sheet.width=4080;
-        sheet.height=2736;
-        const brush=sheet.getContext("2d",{willReadFrequently:true});
-        for(const [index,p] of points.entries()){
-            p.left=(index%20)*204+2;
-            p.top=Math.floor(index/20)*152+2;
-            brush.save();
-            brush.setTransform(2,0,0,2,p.left+100,p.top+74);
-            paintCard(brush,p.task,detailed);
-            brush.restore();
-        }
-        return sheet.transferToImageBitmap?.() ?? sheet;
-    });
+    // Allocate one texture at a time. Rasterize each card only when it becomes visible.
+    const compact=matchMedia("(max-width: 850px), (pointer: coarse)").matches;
+    const sheet=document.createElement("canvas");
+    let brush,unit,detailMode;
+    const painted=new Set();
+    function prepareSheet(detail){
+        if(detailMode===detail)return;
+        detailMode=detail;
+        unit=compact?(detail?1:.6):(detail?1.6:1);
+        sheet.width=20*Math.ceil(102*unit);
+        sheet.height=18*Math.ceil(76*unit);
+        brush=sheet.getContext("2d");
+        painted.clear();
+    }
+    function ensureCard(p){
+        if(painted.has(p))return;
+        const index=p.task.id-1;
+        p.left=(index%20)*Math.ceil(102*unit)+1;
+        p.top=Math.floor(index/20)*Math.ceil(76*unit)+1;
+        brush.save();
+        brush.setTransform(unit,0,0,unit,p.left+50*unit,p.top+37*unit);
+        paintCard(brush,p.task,detailMode);
+        brush.restore();
+        painted.add(p);
+    }
     function paintCard(ctx,t,detailed){
         const hue=[153,35,350][t.level];
         ctx.beginPath();
@@ -893,7 +902,7 @@ function globe(canvas) {
         ctx.translate(27,11);
         ctx.rotate(t.id);
         ctx.globalAlpha*=.46;
-        for(let k=0;k<8;k++){
+        for(let k=0;k<(compact?3:8);k++){
             ctx.rotate(.17+t.id%9*.06);
             ctx.beginPath();
             const span = 12+t.id%19;
@@ -931,8 +940,9 @@ function globe(canvas) {
     }
     // Render the atmosphere and orbital paths once, then rescale with the globe.
     const sky=document.createElement("canvas");
-    sky.width=sky.height=1200;
+    sky.width=sky.height=compact?600:1200;
     const g=sky.getContext("2d");
+    if(compact) g.scale(.5,.5);
     g.translate(600,600);
     const aura=g.createRadialGradient(0,0,0,0,0,600);
     ["#fffce2","#fff3a4","#ffb65c","#c77a32","#2f8074","#10453f","#133e38","#77faca88","#5becc525","#53eeb900"].forEach((c,i)=>
@@ -956,7 +966,7 @@ function globe(canvas) {
     function draw() {
         if (!canvas.clientWidth) return;
         const width=canvas.clientWidth, height=canvas.clientHeight;
-        const scale=Math.min(devicePixelRatio,1.25);
+        const scale=Math.min(devicePixelRatio,compact?1:1.25);
         if(canvas.width!==Math.round(width*scale)||canvas.height!==Math.round(height*scale)){
             canvas.width=Math.round(width*scale);
             canvas.height=Math.round(height*scale);
@@ -966,8 +976,10 @@ function globe(canvas) {
         const narrow=width<780;
         const cx = width * (narrow ? .5 : .59);
         const cy = height * (narrow ? (.49-.17*clamp((zoom-1)/.9,0,1)) : .47);
-        radius=Math.min(width * (narrow ? .46 : .39),narrow ? height*.5-161 : height*.43)*zoom;
+        radius=Math.min(width * (narrow ? .46 : .39),narrow ? height*.5-169 : height*.401)*zoom;
         const extent=radius/.69;
+        const touchMode=zoom<=1.3?"pan-y":"none";
+        if(canvas.style.touchAction!==touchMode)canvas.style.touchAction=touchMode;
         const overview=clamp((1.65-zoom)/.65,0,1);
         if(overview>0){
             ctx.globalAlpha=overview;
@@ -977,10 +989,12 @@ function globe(canvas) {
         const pitchSin=sin(pitch), pitchCos=cos(pitch);
         poles.forEach((link,i)=>{
             const sign=i?1:-1;
-            const y=cy+sign*radius*.966*pitchCos;
-            const hide=zoom>1.3 || sign*pitchSin<-.16 || y<24 || y>height-24;
+            const y=cy+sign*radius*.975*pitchCos;
+            const size=Math.round(clamp(radius*.37,54,104));
+            const hide=zoom>1.3 || sign*pitchSin<-.16 || y<size/2 || y>height-size/2;
             if(link.hidden!==hide) link.hidden=hide;
             if(!hide){
+                if(link.style.width!==size+"px")link.style.width=size+"px";
                 const pos="translate("+Math.round(cx)+"px,"+Math.round(y)+"px) translate(-50%,-50%)";
                 if(link.style.transform!==pos) link.style.transform=pos;
             }
@@ -1008,7 +1022,7 @@ function globe(canvas) {
         else if(zoom>1.3 && !pointers.size && Math.abs(target.yaw-yaw)+Math.abs(target.pitch-pitch)<.025) {
             select(visible.reduce((best,p)=>!best || p.z>best.z ? p : best,null));
         }
-        const sheet=sheets[zoom>1.3 ? 1 : 0];
+        prepareSheet(zoom>1.3);
         for(const p of visible){
             const t=p.task;
             const size=radius*.172;
@@ -1021,7 +1035,8 @@ function globe(canvas) {
                 -sin(p.lat)*sin(angle), cos(p.lat)*cos(pitch)+sin(p.lat)*cos(angle)*sin(pitch), 0, 0);
             ctx.scale(radius*p.width/100,size/100);
             ctx.globalAlpha=Math.min(1,(p.z-.055)*7)*(.22+.78*p.z*p.z)*(1-overview*(.08+.81*Math.max(0,1-(1-p.z)*14)));
-            ctx.drawImage(sheet,p.left,p.top,200,148,-50,-37,100,74);
+            ensureCard(p);
+            ctx.drawImage(sheet,p.left,p.top,100*unit,74*unit,-50,-37,100,74);
             if(overview && p.z>.96){
                 ctx.globalAlpha=overview*Math.min(1,(p.z-.96)*50);
                 ctx.font="bold 21px monospace";
@@ -1059,11 +1074,13 @@ function globe(canvas) {
         turnTo(-p.lon);
         target.pitch=p.lat;
         target.zoom=Math.max(2.4,target.zoom);
+        if(compact){yaw=target.yaw;pitch=target.pitch;zoom=target.zoom;draw();}
         motion(false);
     }
     function resize(value) {
         target.zoom=clamp(value,1,6);
         if(target.zoom<=1.3) select(null);
+        if(compact && !pointers.size){zoom=target.zoom;pitch=target.pitch;yaw=target.yaw;draw();}
         motion(false);
     }
     function nearest(event) {
@@ -1140,14 +1157,16 @@ function globe(canvas) {
         else if(e.key==="-") resize(target.zoom/1.5);
         else if(e.key==="Escape") resize(1);
     };
-    let inView=false;
+    let inView=false,frameId=0;
     new IntersectionObserver(([entry])=>{
         inView=entry.isIntersecting;
-        if(inView) draw();
+        cancelAnimationFrame(frameId);
+        if(inView){draw();frameId=requestAnimationFrame(frame);}
     }).observe(canvas);
     let lastTime=0;
     function frame(time){
-        const dt=Math.min(32,time-lastTime);
+        if(compact && playing && time-lastTime<31){frameId=requestAnimationFrame(frame);return;}
+        const dt=Math.min(48,time-lastTime);
         lastTime=time;
         if(inView && canvas.clientWidth){
             if(playing) target.yaw+=dt*.000035/zoom;
@@ -1160,22 +1179,40 @@ function globe(canvas) {
                 draw();
             }
         }
-        requestAnimationFrame(frame);
+        if(inView)frameId=requestAnimationFrame(frame);
     }
     motion(playing);
-    new ResizeObserver(draw).observe(canvas);
-    requestAnimationFrame(frame);
+    new ResizeObserver(()=>{if(inView)draw()}).observe(canvas);
 }
 
 if(document.querySelector("#library")){
     document.querySelector("#lesson-code").textContent=document.querySelector(".lab code").textContent;
-    setTimeout(()=>{
-        if(document.querySelector("#hello").disabled){
-            document.querySelector("#result").textContent="Python ещё загружается. Проверь подключение к интернету и обнови страницу.";
-        }
-    },20000);
-    catalog();
-    globe(document.querySelector("canvas"));
+    const hello=document.querySelector("#hello"),result=document.querySelector("#result");
+    function startDemo(){
+        hello.disabled=true;
+        result.textContent="Загружаем Python…";
+        const runtime=document.createElement("script");
+        runtime.type="module";
+        runtime.src="https://pyscript.net/releases/2026.7.3/core.js";
+        runtime.onerror=()=>{
+            result.textContent="Не удалось загрузить Python. Проверь интернет и попробуй снова.";
+            hello.disabled=false;
+            hello.addEventListener("click",startDemo,{once:true});
+        };
+        document.head.append(runtime);
+        setTimeout(()=>{
+            if(hello.disabled)result.textContent="Python ещё загружается. Проверь подключение к интернету.";
+        },20000);
+    }
+    hello.addEventListener("click",startDemo,{once:true});
+    const surface=document.querySelector(".atlas canvas");
+    const observer=new IntersectionObserver(([entry])=>{
+        if(!entry.isIntersecting)return;
+        observer.disconnect();
+        globe(surface);
+    });
+    observer.observe(surface);
+    let catalogReady=false;
     function updateProgress(){
         const states=tasks.map(t=>readChecks(t.id));
         const count=states.filter(row=>row.every(Boolean)).length;
@@ -1190,10 +1227,11 @@ if(document.querySelector("#library")){
         link.href=next?.url||"#tasks";
         link.textContent=!next?"Повторить задания →":count||states.some(row=>row.some(Boolean))?"Продолжить · № "+next.id+" →":"Начать практику →";
     }
-    window.addEventListener("pageshow",updateProgress);
+    window.addEventListener("pageshow",e=>{if(e.persisted)updateProgress()});
     updateProgress();
     function route(){
         const hash=["#tasks","#notes","#sites"].includes(location.hash)?location.hash:"#home";
+        if(!catalogReady && (hash==="#tasks"||hash==="#notes")){catalogReady=true;catalog();}
         document.querySelectorAll("main section").forEach(s=>s.hidden="#"+s.id!==hash);
         for(const link of document.querySelectorAll("nav a")){
             if(link.hash===hash){

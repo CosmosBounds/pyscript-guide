@@ -400,3 +400,12 @@ nav a:last-child {color:#ffd2a7;box-shadow:inset 0 0 0 1px #e6aa754a}
  #tasks #levels {display:flex;flex-wrap:wrap;gap:6px;overflow:visible}
  #tasks #levels button {width:auto;flex:1 0 auto;margin:0;padding:8px 10px;text-align:center;font-size:14px}
 }
+.atlas .polar {display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;padding:4px;aspect-ratio:1;border-radius:50%;text-align:center;white-space:normal;background:radial-gradient(circle at 36% 22%,#252420,#050504 59%);box-shadow:inset 0 0 0 3px #090a08,inset 0 0 0 4px #9a7c4566,0 4px 14px #0008;container-type:inline-size}
+.atlas .polar b {font-size:clamp(14px,24cqw,26px);line-height:1;color:#ffdd91}
+.atlas .polar span {font-size:clamp(9px,14cqw,13px);line-height:1.08;max-width:85%;color:#fff1cd}
+@container (max-width:56px){.atlas .polar span{display:none}}
+@media(max-width:779px){.atlas .polar{gap:2px}.atlas .caption p{max-width:340px}}
+.atlas .polar>small {display:none;color:#ffdd91;font-size:10px;font-weight:700;letter-spacing:0}
+@container (max-width:64px){.atlas .polar span{display:none}.atlas .polar>small{display:block}}
+.atlas canvas {touch-action:pan-y}
+@media (max-width:779px){.atlas{height:clamp(640px,85svh,900px)}}
