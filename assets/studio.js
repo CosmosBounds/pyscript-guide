@@ -992,13 +992,17 @@ function globe(canvas) {
             const sign=i?1:-1;
             const y=cy+sign*radius*.975*pitchCos;
             const size=Math.round(clamp(radius*.37,54,104));
-            const hide=zoom>1.3 || sign*pitchSin<-.16 || y<size/2 || y>height-size/2;
-            if(link.hidden!==hide) link.hidden=hide;
-            if(!hide){
-                if(link.style.width!==size+"px")link.style.width=size+"px";
-                const pos="translate("+Math.round(cx)+"px,"+Math.round(y)+"px) translate(-50%,-50%)";
-                if(link.style.transform!==pos) link.style.transform=pos;
-            }
+            const depth=clamp((sign*pitchSin+.16)/.22,0,1);
+            const distance=clamp((1.5-zoom)/.3,0,1);
+            const edge=clamp(Math.min(y,height-y)/(size*.5),0,1);
+            const opacity=depth*distance*edge;
+            link.style.opacity=opacity.toFixed(3);
+            link.style.pointerEvents=opacity>.5?"auto":"none";
+            link.tabIndex=opacity>.5?0:-1;
+            link.setAttribute("aria-hidden",opacity>.5?"false":"true");
+            if(link.style.width!==size+"px")link.style.width=size+"px";
+            const pos="translate("+Math.round(cx)+"px,"+Math.round(y)+"px) translate(-50%,-50%)";
+            if(link.style.transform!==pos) link.style.transform=pos;
         });
         const halfWidth=width/2+radius*.17;
         const halfHeight=height/2+radius*.17;
