@@ -431,7 +431,10 @@ function zeroGuide(root,n,fields,choose,run){
     root.querySelector("#legacy").hidden=true;
     root.querySelector("#assignment").innerHTML=
         '<div class="steps"><a href="./#tasks">← Все задания</a><span>Уровень 0 · Шаг '+n+' из 24</span>'+
-        (n>1?'<a href="'+zeroUrl(n-1)+'">← Назад</a>':'')+'</div>'+
+        '<div>'+(n>1?'<a href="'+zeroUrl(n-1)+'">← Назад</a>':'')+
+        (n<zeroLessons.length?'<a href="'+zeroUrl(n+1)+'">Следующий шаг →</a>':'')+'</div></div>'+
+        '<details class="lessonMenu"><summary>Все шаги уровня 0 · пройдено <span></span></summary>'+
+        '<nav aria-label="Шаги уровня 0"></nav></details>'+
         '<div class="zero"><div><small>Как работает PyScript</small><h1>'+title+'</h1><p>'+escapeMarkup(note)+'</p>'+
         '</div>'+
         '<div><strong>Попробуй сам</strong><ol><li>'+escapeMarkup(edit)+'</li><li>Нажми «Запустить» или дождись автозапуска.</li><li>'+escapeMarkup(test)+'</li></ol>'+
@@ -440,7 +443,18 @@ function zeroGuide(root,n,fields,choose,run){
     zeroWalkthrough(root,n,choose);
     const feedback=root.querySelector("#feedback"), next=root.querySelector("#nextZero");
     const field=fields[2];
-    next.hidden=!zeroDone(n);
+    const menu=root.querySelector(".lessonMenu");
+    function refreshProgress(){
+        const done=zeroLessons.map((_,i)=>zeroDone(i+1));
+        menu.querySelector("span").textContent=done.filter(Boolean).length+" из "+done.length;
+        menu.querySelector("nav").innerHTML=zeroLessons.map(([name],i)=>
+            '<a href="'+zeroUrl(i+1)+'"'+(i+1===n?' aria-current="step"':'')+'>'+
+            (i+1)+'. '+escapeMarkup(name)+(done[i]?' <b aria-label="Пройдено">✓</b>':'')+'</a>'
+        ).join("");
+        next.hidden=!done[n-1];
+    }
+    refreshProgress();
+    window.addEventListener("pageshow",e=>{if(e.persisted)refreshProgress();});
     function point(){
         choose(2);
         const pos=field.value.indexOf(before);
@@ -465,8 +479,11 @@ function zeroGuide(root,n,fields,choose,run){
             (n!==23||field.value.includes("preventDefault(")) && (n!==20||data.strong) && (![21,24].includes(n)||data.count===2) && (n!==24||data.input==="");
         if(ok && (n!==5||!field.value.includes("dblclick")) && (n!==6||!field.value.includes('"click"'))){
             feedback.textContent=n===24?"✓ Журнал работает! Переходи к самостоятельной практике.":n>7?"✓ Получилось! "+zeroLessons[n-1][0]+" — шаг пройден.":"✓ Получилось! "+["","Python вывел текст на страницу.","target нашёл нужный блок.","Селектор связал Python с HTML.","value вернуло текст поля.","Один клик вызвал функцию.","Текст обновляется при вводе.","Python включил стиль из CSS."][n];
-            next.hidden=false;
-            try{localStorage.setItem("pystudio.zero.done."+n,"1");}catch{}
+            if(next.hidden){
+                try{localStorage.setItem("pystudio.zero.done."+n,"1");}catch{}
+                refreshProgress();
+                next.hidden=false;
+            }
         } else feedback.textContent=n<5?"Ожидаем «"+zeroLessons[n-1][7]+"». Проверь замену "+before+" → "+after+".":test;
     };
 }

@@ -409,3 +409,10 @@ nav a:last-child {color:#ffd2a7;box-shadow:inset 0 0 0 1px #e6aa754a}
 @container (max-width:64px){.atlas .polar span{display:none}.atlas .polar>small{display:block}}
 .atlas canvas {touch-action:pan-y}
 @media (max-width:779px){.atlas{height:clamp(640px,85svh,900px)}}
+
+.lessonMenu {margin-bottom:16px;background:#182920;border:1px solid #42634c;border-radius:14px}
+.lessonMenu summary {cursor:pointer;padding:14px;color:#d7fdb9}
+.lessonMenu nav {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:6px;padding:0 10px 10px}
+.lessonMenu a {padding:12px;border-radius:9px;color:#e3ecdf;background:#10211b;overflow-wrap:anywhere}
+.lessonMenu a:hover,.lessonMenu a:focus-visible {background:#31503b}
+.lessonMenu a[aria-current] {background:#cef8a1;color:#10211b;font-weight:700}
